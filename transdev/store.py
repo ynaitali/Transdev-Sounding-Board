@@ -2,7 +2,7 @@
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
-from .models import AnalysisRun, ReviewDecision
+from .models import AnalysisRun, ReviewDecision, ScopeDraft, ScopeReview, GenerationRecord
 
 class Store:
     def __init__(self, path: str):
@@ -50,3 +50,35 @@ class Store:
         with self.connect() as db:
             rows = db.execute("SELECT id, payload FROM runs ORDER BY rowid DESC").fetchall()
         return [dict(id=row[0], name=AnalysisRun.model_validate_json(row[1]).scenario.name) for row in rows]
+
+    def save_scope(self, draft: ScopeDraft) -> None:
+        with self.connect() as db:
+            db.execute('CREATE TABLE IF NOT EXISTS scope_drafts (id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
+            db.execute('INSERT OR IGNORE INTO scope_drafts VALUES (?,?)', (draft.id, draft.model_dump_json()))
+
+    def load_scope(self, draft_id: str) -> ScopeDraft:
+        with self.connect() as db:
+            db.execute('CREATE TABLE IF NOT EXISTS scope_drafts (id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
+            row = db.execute('SELECT payload FROM scope_drafts WHERE id=?', (draft_id,)).fetchone()
+        if row is None:
+            raise ValueError('Scope draft not found')
+        return ScopeDraft.model_validate_json(row[0])
+
+    def record_generation(self, generation: GenerationRecord) -> None:
+        # Preserve even schema-invalid responses for local inspection; never expose them as findings.
+        with self.connect() as db:
+            db.execute('''CREATE TABLE IF NOT EXISTS generations (
+                sequence INTEGER PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, payload TEXT NOT NULL)''')
+            db.execute('INSERT INTO generations(payload) VALUES (?)', (generation.model_dump_json(),))
+
+    def list_scopes(self) -> list[dict]:
+        with self.connect() as db:
+            db.execute('CREATE TABLE IF NOT EXISTS scope_drafts (id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
+            rows = db.execute('SELECT id, payload FROM scope_drafts ORDER BY rowid DESC').fetchall()
+        return [dict(id=row[0], name=ScopeDraft.model_validate_json(row[1]).idea.name) for row in rows]
+
+    def record_scope_review(self, review: ScopeReview) -> None:
+        with self.connect() as db:
+            db.execute('''CREATE TABLE IF NOT EXISTS scope_reviews (
+                sequence INTEGER PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, payload TEXT NOT NULL)''')
+            db.execute('INSERT INTO scope_reviews(payload) VALUES (?)', (review.model_dump_json(),))

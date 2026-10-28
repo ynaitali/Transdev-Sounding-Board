@@ -40,6 +40,35 @@ UI settings bind localhost and disable usage telemetry. `.streamlit/secrets.toml
 `TRANSDEV_DB` can select a different local database for testing or isolated workspaces. No authorization layer or encrypted storage is claimed.
 Reviewer/editor names are audit annotations, not authenticated identities. The organization and user edits remain unverified illustrative inputs.
 
-Next: a narrow ModelProvider interface with deterministic mock and optional Bedrock implementation.
+The ModelProvider interface, scripted mock and local implementation are now available as described below; Bedrock remains planned.
 Keep structured model reasoning separate from deterministic matching. Do not assume Bedrock model availability or credentials.
 Simple source metadata/search precedes any vector index. No external integrations required for the PoC.
+
+## Reviewed scope and model boundary (milestone 3)
+
+`InnovationIdea → ScopeDraft → human ScopeReview → deterministic analysis + optional structured hypotheses → saved AnalysisRun`
+
+`providers.py` defines a narrow ModelProvider protocol, a scripted MockProvider for tests, and a local-only OllamaProvider.
+The adapter uses the published JSON API with schema-constrained output. No tools, external URLs, redirects, cloud model routing,
+implicit downloads, autonomous retries or provider fallbacks are enabled. Timeout and response size are bounded.
+Every completed generation records its system instructions, untrusted context, schema, output, model digest, settings, tokens and runtime.
+There is no priced cost estimate for local compute. The provider interface can later be implemented with a normal Bedrock SDK.
+
+`reasoning.py` keeps deterministic extraction separate from inference. Literal registry-term matches may be attributed to exact input quotes.
+Model-inferred scope is labeled hypothesis, with registry-valued decoder schemas and independent reference validation.
+Unknown concerns must become explicit knowledge gaps. A reviewer can remove or add scope; inputs and original proposals are retained.
+Drafts pin the complete organization; a later registry update does not silently change an approved scope.
+Review validates scenario identity and relationship references before generation. Rule safety findings cannot be removed by model output.
+
+Generated findings link an active responsibility or identify missing knowledge; owner IDs are derived by the application.
+Context references identify organizational inputs, not evidence that a consequence is true. Evidence fields, verification states,
+confidence values and invented IDs are not accepted from the model. Schema validity cannot establish semantic truth or relevance.
+The model can still produce generic, redundant or unsupported prose. Those limitations remain visible for review.
+
+`store.py` adds scope_drafts, scope_reviews and generations tables without altering prior snapshots/reviews.
+`guided_ui.py` implements explicit proposal/review actions; original manual scope and no-model operation remain available.
+CLI commands `scope` and `analyze-scope` use the same service. Generation data and exports remain in ignored local storage.
+
+`evaluation.py` compares generic/persona/structured methods with fixed scenario/model/settings; no answer key is imported.
+It preserves failures and partial results, leaving human quality ratings unset. Richer context and rule output in the structured arm
+are disclosed, so a future comparison is not misrepresented as isolating prompt wording alone.

@@ -76,6 +76,51 @@ class Scenario(Entity):
     process_ids: list[Text] = []
     assumptions: list[Text] = []
 
+class InnovationIdea(Entity):
+    description: Text
+    assumptions: list[Text] = []
+
+class GenerationRecord(Model):
+    provider: Text
+    model: Text
+    model_revision: Text
+    prompt_version: Text
+    purpose: Text
+    request: dict
+    response: str
+    settings: dict
+    elapsed_seconds: float = Field(ge=0)
+    input_tokens: int | None = Field(default=None, ge=0)
+    output_tokens: int | None = Field(default=None, ge=0)
+    inference_cost_eur: float | None = None
+    cost_note: str = "Not estimated; local compute/electricity not priced."
+
+class ScopeItem(Model):
+    kind: Literal["tag", "asset", "process", "gap"]
+    value: Text
+    basis: Literal["explicit", "hypothesis"]
+    input_quote: str
+    rationale: Text
+
+class ScopeResponse(Model):
+    summary: Text
+    items: list[ScopeItem] = Field(max_length=20)
+    open_questions: list[Text] = Field(max_length=8)
+
+class ScopeDraft(Model):
+    id: Text
+    idea: InnovationIdea
+    organization: Organization
+    proposal: ScopeResponse
+    generation: GenerationRecord | None = None
+    method: Literal["local-model", "offline-keywords"]
+
+class ScopeReview(Model):
+    draft: ScopeDraft
+    scenario: Scenario
+    reviewer: Text
+    comment: str = ""
+
 class Selection(Model):
     persona_id: Text
     reasons: list[Text]
@@ -83,7 +128,7 @@ class Selection(Model):
 class Finding(Model):
     id: Text
     scenario_id: Text
-    responsibility_id: Text
+    responsibility_id: Text | None
     stakeholder_ids: list[Text]
     asset_ids: list[Text]
     process_ids: list[Text]
@@ -95,11 +140,14 @@ class Finding(Model):
     open_questions: list[Text]
     validation_action: Text
     review_status: Literal["pending"] = "pending"
+    origin: Literal["rule", "model"] = "rule"
+    context_refs: list[Text] = []
+    knowledge_gap: Text | None = None
 
 class AnalysisRun(Model):
     id: Text
     engine_version: Text
-    provider: Literal["offline-rules"] = "offline-rules"
+    provider: Text = "offline-rules"
     scenario: Scenario
     organization: Organization
     selections: list[Selection]
@@ -108,6 +156,8 @@ class AnalysisRun(Model):
     unmatched_tags: list[Text]
     uncovered_responsibilities: list[Text]
     warnings: list[Text]
+    scope_review: ScopeReview | None = None
+    generations: list[GenerationRecord] = []
 
 class ReviewDecision(Model):
     finding_id: Text

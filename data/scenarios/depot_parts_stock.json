@@ -1,0 +1,10 @@
+{
+  "id": "depot_parts_stock",
+  "name": "Workshop spare-parts collection",
+  "description": "Replace workshop spare-parts collection at a staffed counter with unattended lockers, including night-shift access and returns of unused parts.",
+  "impact_tags": ["hardware", "scheduling", "parts_inventory"],
+  "assumptions": [
+    "This is an illustrative proposal, not an existing Transdev project.",
+    "Locker specifications, stock controls, access rules and ownership have not been supplied."
+  ]
+}

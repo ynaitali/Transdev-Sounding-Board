@@ -25,6 +25,7 @@ class InterfaceTests(unittest.TestCase):
         env.start(); self.addCleanup(env.stop)
         self.app = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=15).run()
         self.assertFalse(self.app.exception)
+        widget(self.app.selectbox, 'Review workflow').set_value('manual').run()
 
     def page(self, name):
         self.app.sidebar.radio[0].set_value(name).run()
@@ -158,3 +159,38 @@ class InterfaceTests(unittest.TestCase):
         notes = [element.proto.body for element in self.app.get('html') if 'consultation-note' in element.proto.body]
         self.assertTrue(any('&lt;img' in note and '&lt;script&gt;' in note for note in notes))
         self.assertFalse(any('<img' in note or '<script>' in note for note in notes))
+
+    def test_guided_scope_requires_review_and_keeps_corrections(self):
+        widget(self.app.selectbox, 'Review workflow').set_value('guided').run()
+        widget(self.app.text_input, 'Proposal title').set_value('Workshop power equipment')
+        widget(self.app.text_area, 'Describe the operational change').set_value('Install hardware with a new power connection.')
+        widget(self.app.button, 'Propose scope for review').click().run()
+        self.assertFalse(self.app.exception)
+        store=Store(self.path)
+        self.assertEqual(store.list_runs(),[])
+        self.assertEqual(len(store.list_scopes()),1)
+        self.assertIn('hardware',widget(self.app.multiselect,'Reviewed topics').value)
+        widget(self.app.multiselect,'Reviewed topics').set_value(['hardware'])
+        widget(self.app.button,'Confirm scope & create review').click().run()
+        self.assertTrue(self.app.error)
+        self.assertEqual(store.list_runs(),[])
+        widget(self.app.text_input,'Scope reviewed by').set_value('Human reviewer')
+        widget(self.app.text_area,'Scope review note').set_value('Removed power pending equipment specifications.')
+        widget(self.app.button,'Confirm scope & create review').click().run()
+        self.assertFalse(self.app.exception)
+        saved=store.load(store.list_runs()[0]['id'])
+        self.assertEqual(saved.scenario.impact_tags,['hardware'])
+        self.assertIn('power',[item.value for item in saved.scope_review.draft.proposal.items])
+        self.assertEqual(saved.scope_review.reviewer,'Human reviewer')
+
+    def test_local_scope_failure_is_visible_without_an_automatic_analysis(self):
+        from transdev.providers import ProviderError
+        widget(self.app.selectbox, 'Review workflow').set_value('guided').run()
+        widget(self.app.selectbox, 'Scope suggestions').set_value('local').run()
+        widget(self.app.text_input, 'Proposal title').set_value('New idea')
+        widget(self.app.text_area, 'Describe the operational change').set_value('Change onboard equipment.')
+        with patch('transdev.guided_ui.local_provider',side_effect=ProviderError('Model unavailable')):
+            widget(self.app.button,'Propose scope for review').click().run()
+        self.assertFalse(self.app.exception)
+        self.assertTrue(any('unavailable' in error.value for error in self.app.error))
+        self.assertEqual(Store(self.path).list_runs(),[])

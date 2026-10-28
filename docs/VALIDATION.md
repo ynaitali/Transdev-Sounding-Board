@@ -75,3 +75,18 @@ No representative user study or competition outcome is claimed.
 - Inspected consultation results and organization editing in the browser. Narrow layouts stack the brief and guide.
 - No engine, evidence or persistence semantics changed; additional scenario generation benchmarks are not implied by this visual work.
 - Official brand sources, local-asset provenance and styling decisions are recorded in `DESIGN.md` and `REUSE.md`.
+
+## Milestone 3 — reviewed scope and structured local reasoning
+
+- **51 automated tests pass**, including 18 scope/reasoning checks, four local-adapter checks, two comparison checks and eight UI workflows in addition to prior core/registry coverage.
+- Regressions cover invented IDs/quotes/evidence/confidence/owners, untrusted input boundaries, stale idea substitution,
+  mandatory review, corrected scope persistence, generated knowledge gaps, retained safety rules, provider failure, local-only endpoints,
+  cloud-routing rejection, oversized input and incomplete/tool-call responses. Network behavior is mocked in automated tests; no model is required by CI.
+- Existing four scenarios plus spare-parts lockers run through the CLI. Offline scope/create-review CLI integration also passes.
+- Real local-model tests and a 15-call comparison are described with failure history and limitations in `MODEL_VALIDATION.md`.
+  Final reference/schema acceptance is not a claim of semantic quality. All human quality ratings remain unset.
+- No new Python runtime dependency was introduced; `pip check` passes. Model download/license/digest and official API sources are recorded in `REUSE.md`.
+- Complete JSON/Markdown records include reviewed scope and generation provenance. Existing saved runs load with new optional fields defaulted.
+- Final real-browser check on port 8517: proposed an illustrative hardware/power idea, removed the suggested power topic and broad bus asset through native controls,
+  confirmed the corrected scope, and verified two resulting consultation notes and complete-record download. No page JavaScript errors; no mobile horizontal overflow.
+  Initial browser automation used outdated widget selectors; the successful check used the native accessible removal buttons.

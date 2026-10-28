@@ -1,0 +1,6 @@
+{
+  "id": "equipment_change",
+  "name": "A new vehicle device",
+  "description": "Install new hardware with a power connection inside a bus. The equipment specification and mounting location are not yet known.",
+  "assumptions": ["This is an illustrative idea; installation and servicing arrangements still need investigation."]
+}

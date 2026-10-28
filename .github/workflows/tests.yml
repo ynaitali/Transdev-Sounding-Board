@@ -28,3 +28,4 @@ jobs:
           python -m transdev.cli analyze data/scenarios/control_room_alerts.json
           python -m transdev.cli analyze data/scenarios/audio_announcements.json
           python -m transdev.cli analyze data/scenarios/workshop_shift.json
+          python -m transdev.cli analyze data/scenarios/depot_parts_stock.json

@@ -1,7 +1,7 @@
 # Transdev Digital Sounding Board
 
 An offline first CLI for exploring operational consequences of innovations. Built by Youssef Naitali.
-**Milestone 2:** a local workbench for editable organizational knowledge, explainable consultation maps, explicit hypotheses and persistent human review.
+**Milestone 3:** reviewable scope proposals, optional local-model hypotheses, versioned organizational knowledge, consultation maps and persistent human review.
 No real Transdev organizational or personal data, model calls, outcome predictions, or claims of prior deployments.
 
 ## Open the local workbench
@@ -18,7 +18,7 @@ Open **http://127.0.0.1:8517**. No account, API key or supplier subscription is 
 The server binds to localhost; usage telemetry is disabled in `.streamlit/config.toml`.
 Keep it on your workstation: there is no multi-user authentication or production hosting yet.
 
-- **Explore an idea:** use a fixture or write your own idea; select affected topics/assets/processes, then map operational questions.
+- **Explore an idea:** describe a proposal, review the suggested scope, correct it and confirm before analysis. Choose “Set scope manually” to retain the fixture/topic-based workflow.
 - **Organization:** create or edit stakeholder remits, priorities, constraints, responsibilities, departments, assets and handoffs through forms.
 - **Saved reviews:** return to findings, accept/dismiss/comment, and download Markdown or complete JSON records. Safety hypotheses remain visible after dismissal.
 - **Change history:** inspect who changed what and why, download a knowledge snapshot, or preview how a revision changes consultation for a saved idea.
@@ -26,7 +26,40 @@ Keep it on your workstation: there is no multi-user authentication or production
 The first visit seeds an illustrative registry once. Edits are saved as new SQLite revisions and never overwrite previous analyses.
 Your name and a reason are required for knowledge changes. If another session saves first, refresh knowledge and reapply your edit.
 Removing a referenced responsibility/asset/department is blocked until its relationships are reassigned.
-New entity references are created automatically. Persona context is inspectable input; the offline engine selects by responsibility scope and does not reason about free text yet.
+New entity references are created automatically. The no-model path uses literal registry-term matches, then explicit responsibility rules. It does not semantically interpret free text. Local-model mode proposes additional inferred scope and stakeholder hypotheses, subject to validation and human review.
+
+## Reviewed scope and optional local reasoning
+
+The default guided flow has two explicit steps:
+
+1. **Propose scope for review:** enter an idea and choose literal term matching (no model) or the local model.
+2. **Confirm scope & create review:** add/remove topics, assets and processes; identify uncovered topics; record your name and corrections.
+   Choose rule questions alone or add model-generated hypotheses.
+
+Scope drafts are saved in SQLite and can be resumed. Changing the idea requires a new proposal. Each draft pins its organizational snapshot.
+The final record contains the initial proposal and your corrections; confirming scope never verifies a consequence.
+Model references are checked against that scope. Unknown references, fabricated evidence fields, incomplete outputs and tool calls are rejected;
+there is no silent switch to rules or another provider. Rule-based safety questions are retained even if the model returns no additional findings.
+Errors leave the scope draft available for correction/retry. Generation records, including schema-invalid completed responses, stay in ignored local storage.
+
+A compatible local Ollama service is optional. See the [official installation guide](https://docs.ollama.com/download/linux) if needed.
+For a small integration model (approximately 523 MB; limited reasoning quality):
+
+```bash
+ollama pull qwen3:0.6b
+streamlit run app.py
+```
+
+Select **Reason with the local model** in the app. No model is called just by opening a page.
+To use another already-installed local model:
+
+```bash
+TRANSDEV_MODEL=your-local-model streamlit run app.py
+```
+
+Only localhost Ollama endpoints are accepted; cloud-backed models and redirects are disabled.
+The small default is for integration smoke tests, not a validated model choice for the Transdev PoC.
+AWS/Bedrock is a future adapter; no AWS credentials or access are assumed.
 
 ## Ubuntu CLI setup
 
@@ -74,10 +107,35 @@ Scenario creation refuses to overwrite an existing file. Keep private inputs and
 Selection depends on explicit input tags/assets/processes and the supplied organization; free text is not semantically interpreted.
 Consequences are reusable responsibility prompts, not AI-generated predictions. All are hypotheses with no supporting evidence yet.
 Selecting no matching roles or reporting no tag gaps does not establish complete coverage.
-There is no authentication, evidence retrieval, model provider, semantic scenario understanding or production deployment.
+There is no authentication, evidence retrieval, claim verification, Bedrock adapter or production deployment. Local-model scope and reasoning are experimental, not validated predictions.
 Local SQLite and exports rely on workstation filesystem permissions; do not expose this CLI as a service.
 
 See [architecture](docs/ARCHITECTURE.md), [validation](docs/VALIDATION.md),
 [reuse decisions](docs/REUSE.md), [research](docs/RESEARCH.md) and [roadmap](docs/ROADMAP.md).
 
 The visual direction and source assets are documented in [DESIGN.md](docs/DESIGN.md). The interface uses locally bundled typography and brand assets, with no font-service requests.
+
+## Scope CLI and comparison runs
+
+```bash
+transdev scope data/ideas/equipment_change.json
+# Or explicitly call the local model:
+transdev scope data/ideas/equipment_change.json --provider ollama --model qwen3:0.6b
+# Replace DRAFT_ID with the printed identifier; these flags record reviewed corrections:
+transdev analyze-scope DRAFT_ID --tags hardware power --assets --processes \
+  --reviewer 'Youssef Naitali' --comment 'Check mounting before assuming integration'
+# Add --provider ollama to append local-model hypotheses.
+```
+
+Generic, persona-prompted and structured comparison arms share the same scenario/model/settings.
+The structured arm has richer organizational context and deterministic questions; output schemas differ.
+
+```bash
+python -m transdev.evaluation data/scenarios/fragrance_dispenser.json \
+  data/scenarios/control_room_alerts.json data/scenarios/audio_announcements.json \
+  data/scenarios/workshop_shift.json data/scenarios/depot_parts_stock.json
+```
+
+Results and raw audit data go to a new ignored `local/evaluations/` directory.
+The harness records failures, runtime and tokens; quality/coverage ratings require human review and remain unset.
+Checklists are never supplied to generation. Finding counts and valid JSON do not establish analytical accuracy.

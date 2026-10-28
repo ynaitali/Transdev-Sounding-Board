@@ -56,3 +56,20 @@ Asset snapshot SHA-256 (downloaded 2026-10-28):
 
 Upstream logo/license formatting is retained byte-for-byte (including trailing spacing); `.gitattributes`
 exempts only these two files from whitespace warnings. Project source and CSS retain normal whitespace checks.
+
+## Model reasoning (milestone 3, 2026-10-28)
+
+- Evaluated the [official Ollama Python client](https://github.com/ollama/ollama-python) (MIT; version not selected).
+  For this fixed, local-only JSON endpoint, selected the existing Python urllib/json stack rather than adding a client dependency.
+  The adapter is bounded, rejects redirects/cloud routing and does not recreate streaming, tool execution or SDK infrastructure.
+  If transport/provider needs expand, prefer the maintained SDK instead of growing a custom HTTP framework.
+- Ollama server **0.40.11** was already installed and running. Initially no models were available.
+  [Structured output](https://docs.ollama.com/capabilities/structured-outputs) and [chat API](https://docs.ollama.com/api/chat)
+  documentation informed the schema format and explicit generation settings.
+- Explicitly downloaded [qwen3:0.6b](https://ollama.com/library/qwen3:0.6b), approximately 523 MB, Q4_K_M; Apache-2.0.
+  [Qwen model source/card](https://huggingface.co/Qwen/Qwen3-0.6B). The installed full digest is captured in generation records.
+  Selected for CPU/memory-constrained integration tests, not as a demonstrated quality winner or a PoC model recommendation.
+  At inspection the laptop had 7.4 GiB total RAM and about 2.1 GiB available; larger models were not downloaded.
+- No model weights are committed or bundled with the app. Installations and inference are explicit local actions.
+- No new Python runtime dependencies or cloud SDKs were introduced; core/UI lock files are unchanged.
+- Deferred Bedrock/boto3: no credentials, enabled models or AWS configuration were found; no AWS calls attempted.

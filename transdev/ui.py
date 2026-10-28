@@ -12,6 +12,7 @@ from .models import Organization, Scenario, ReviewDecision
 from .registry import Registry, Revision, changes, coverage, edit_entity
 from .reports import markdown
 from .store import Store
+from .guided_ui import guided_review
 from .presentation import apply_style, brand, page_header, section_heading, field_guide, consultation_note, sidebar_context
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,8 @@ def lines(value: str) -> list[str]:
 
 
 def label(entities, key):
+    if key is None:
+        return 'Responsibility not documented'
     return next((entity.name for entity in entities if entity.id == key), key)
 
 
@@ -248,6 +251,11 @@ def show_run(store: Store, run):
             with st.expander(title, expanded=finding.category == 'safety'):
                 st.write(finding.consequence)
                 st.caption('HYPOTHESIS · no supporting evidence attached')
+                st.caption('Source: local model reasoning' if finding.origin == 'model' else 'Source: responsibility rule')
+                if finding.knowledge_gap:
+                    st.warning('Organizational knowledge missing: ' + finding.knowledge_gap)
+                if finding.context_refs:
+                    st.caption('Context references (not evidence): ' + ', '.join(finding.context_refs))
                 for question in finding.open_questions:
                     st.write('Question: ' + question)
                 st.write('Next step: ' + finding.validation_action)
@@ -275,6 +283,14 @@ def show_run(store: Store, run):
         for dependency in run.dependencies:
             st.write(f'{label(org.responsibilities, dependency.from_responsibility)} → {label(org.responsibilities, dependency.to_responsibility)}')
             st.caption(dependency.explanation)
+    if run.scope_review:
+        with st.expander('Reviewed scope & generation record'):
+            st.write(f'Scope reviewed by {run.scope_review.reviewer}: {run.scope_review.comment}')
+            st.write('Reviewed topics: ' + ', '.join(run.scenario.impact_tags))
+            st.caption('The complete download contains the original proposal, corrections, organization snapshot, prompts, outputs and model settings.')
+            for generation in ([run.scope_review.draft.generation] if run.scope_review.draft.generation else []) + run.generations:
+                st.write(f'{generation.purpose}: {generation.model} · {generation.elapsed_seconds:.1f}s')
+                st.caption(f'Model revision: {generation.model_revision}')
     first, second = st.columns(2)
     first.download_button('Download readable report', markdown(run, reviews), file_name=f'{run.id[:12]}.md', mime='text/markdown')
     second.download_button('Download complete record', json.dumps(dict(analysis=run.model_dump(), reviews=[r.model_dump() for r in reviews]), indent=2),
@@ -285,6 +301,15 @@ def explore(store: Store, base: Revision):
     org = base.organization
     page_header('IDEA REVIEW / BEFORE THE PILOT', 'A closer look, before the pilot.',
                 'Work through an idea. Find the people and practical questions that deserve a conversation.')
+    workflow = st.selectbox('Review workflow', ['guided', 'manual'],
+        format_func=lambda value: 'Describe → review scope → analyze' if value == 'guided' else 'Set scope manually')
+    if workflow == 'guided':
+        guided_review(store, base, display_error)
+        if 'active_run' in st.session_state:
+            st.divider()
+            st.caption('Saved brief below. Only a successful confirmed analysis replaces it.')
+            show_run(store, store.load(st.session_state['active_run']))
+        return
     workspace, guide = st.columns([2.1, 1], gap='large')
     with guide:
         field_guide()

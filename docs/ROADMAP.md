@@ -2,7 +2,7 @@
 
 1. **Implemented:** offline CLI, validated illustrative registry, explainable selection, directed dependencies, hypotheses, gaps, exports, SQLite runs and review history.
 2. **Implemented:** persistent persona/responsibility registry, revision history, safe relationship editing and a local Streamlit workbench. Saved run snapshots stay intact; previews show the effect of registry edits. Initial intended users: three innovation staff.
-3. **Next:** ModelProvider + MockProvider, optional Bedrock adapter after access/model selection; structured reasoning and comparable generic/persona baselines.
+3. **Implemented foundation:** ModelProvider + MockProvider + local Ollama adapter; human-reviewed scope, bounded structured hypotheses and generic/persona/structured comparison runner. Model quality remains unvalidated. Bedrock is deferred until access/model selection.
 4. Authorized organizational evidence ingestion, searchable source metadata, claim-support checks; embeddings only if justified.
 5. Extend the current self-service interface with evidence inspection, better scope assistance and authenticated shared operation only when required.
 6. Independent evaluation cases, historical project holdouts, security and AWS compatibility, demonstrated submission walkthrough.
@@ -13,3 +13,5 @@ A new prototype cannot establish prior experience. Do not invent credentials or 
 No staffing assumptions: Youssef is the sole developer. No public deployment or paid infrastructure in milestone 1.
 
 Product direction: prioritize useful discoveries, visible evidence boundaries and few-step workflows. Measure analytical quality and usability; do not treat an attractive interface as validation.
+
+Next accuracy task: obtain independently reviewed operational cases and assess a stronger model against the preserved baselines; prioritize actionable, non-redundant questions over schema acceptance or finding counts. Evidence ingestion follows with authorized sources.
