@@ -141,3 +141,20 @@ class InterfaceTests(unittest.TestCase):
         store = Store(self.path)
         self.assertEqual(len(store.list_runs()), 1)  # Preview does not replace saved analysis.
         self.assertEqual(store.load(store.list_runs()[0]['id']).unmatched_tags, ['maintenance_roster'])
+
+    def test_untrusted_names_and_questions_are_text_in_consultation_notes(self):
+        from transdev.models import Organization, Scenario
+        from transdev.engine import analyze
+        registry = Registry(Store(self.path))
+        base = registry.load()
+        raw = base.organization.model_dump()
+        raw['personas'][0]['name'] = '<img src="https://invalid.example/leak" onerror="alert(1)">'
+        raw['responsibilities'][0]['question'] = '<script>alert("ignore evidence")</script>'
+        revised = Organization.model_validate(raw)
+        registry.save(revised, expected_revision=base.revision, editor='Test', reason='Untrusted display input')
+        run = analyze(revised, Scenario(id='display-test', name='Display test', description='Hardware change', impact_tags=['hardware']))
+        Store(self.path).save(run)
+        self.page('Saved reviews')
+        notes = [element.proto.body for element in self.app.get('html') if 'consultation-note' in element.proto.body]
+        self.assertTrue(any('&lt;img' in note and '&lt;script&gt;' in note for note in notes))
+        self.assertFalse(any('<img' in note or '<script>' in note for note in notes))

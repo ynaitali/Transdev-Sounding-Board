@@ -66,3 +66,12 @@ Use separate development and held-out cases; reserve historical outcomes for pro
 Evidence retrieval, model-generated reasoning, actual Transdev responsibilities and independent ground truth remain absent.
 Persona remit/priorities/constraints are stored context, not a claim that the deterministic rules reason about that context.
 No representative user study or competition outcome is claimed.
+
+## Visual refinement — 2026-10-28
+
+- **25 passing automated tests**, including all prior workflows and a regression check that untrusted stakeholder names/questions remain escaped text in consultation HTML.
+- Real Chromium checks at 1440px desktop and 390px mobile: local Manrope font loads, official logo is visible on desktop,
+  no page JavaScript errors or horizontal document overflow; idea analysis and safety-question access work.
+- Inspected consultation results and organization editing in the browser. Narrow layouts stack the brief and guide.
+- No engine, evidence or persistence semantics changed; additional scenario generation benchmarks are not implied by this visual work.
+- Official brand sources, local-asset provenance and styling decisions are recorded in `DESIGN.md` and `REUSE.md`.

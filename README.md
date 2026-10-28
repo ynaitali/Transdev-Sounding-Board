@@ -14,7 +14,7 @@ python -m pip install -e '.[ui]'
 streamlit run app.py
 ```
 
-Open **http://127.0.0.1:8501**. No account, API key or supplier subscription is needed.
+Open **http://127.0.0.1:8517**. No account, API key or supplier subscription is needed.
 The server binds to localhost; usage telemetry is disabled in `.streamlit/config.toml`.
 Keep it on your workstation: there is no multi-user authentication or production hosting yet.
 
@@ -79,3 +79,5 @@ Local SQLite and exports rely on workstation filesystem permissions; do not expo
 
 See [architecture](docs/ARCHITECTURE.md), [validation](docs/VALIDATION.md),
 [reuse decisions](docs/REUSE.md), [research](docs/RESEARCH.md) and [roadmap](docs/ROADMAP.md).
+
+The visual direction and source assets are documented in [DESIGN.md](docs/DESIGN.md). The interface uses locally bundled typography and brand assets, with no font-service requests.

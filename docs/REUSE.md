@@ -35,3 +35,21 @@ Installed dependency metadata provides individual licenses; no source was copied
 Official [form API](https://docs.streamlit.io/develop/api-reference/execution-flow/st.form) and
 [AppTest API](https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest) informed the implementation and tests.
 No browser automation dependency is introduced; tests simulate the app, not browser rendering.
+
+## Visual design assets — 2026-10-28
+
+- Official unmodified Transdev logo SVG: https://brandguide.transdev.nl/files/transdev-logo-fc-1.svg .
+  Use governed by Transdev's brand rules, not an open-source license. Retained locally for this private challenge prototype;
+  do not imply endorsement or redistribute as an independently licensed asset.
+  Guidelines: https://brandguide.transdev.nl/files/en-transdev-brandbook-2024-lettertype.pdf .
+- Manrope variable font: https://github.com/google/fonts/tree/main/ofl/manrope . SIL Open Font License 1.1,
+  bundled unmodified with the required copyright/license in `transdev/assets/Manrope-OFL.txt`.
+  This is a compatible open font choice, not Transdev's proprietary Karbon/Move typefaces.
+- Custom CSS and escaped presentation fragments: project-authored; no third-party template, UI kit or external script.
+  Logo and font are local; the application does not fetch fonts or brand assets during use.
+- Playwright 1.64.1 (Apache-2.0) was installed as development-only tooling for real browser checks,
+  using an existing cached Chromium binary. It is not an application or CI dependency in this milestone.
+
+Asset snapshot SHA-256 (downloaded 2026-10-28):
+- `Manrope.ttf`: `3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6`
+- `transdev-logo.svg`: `d6b016a52a83d884d083e7bf9d710020c04d2f91525829838134ae757c5f1fae`

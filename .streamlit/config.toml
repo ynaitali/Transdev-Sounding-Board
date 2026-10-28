@@ -1,4 +1,5 @@
 [server]
+port = 8517
 address = "127.0.0.1"
 headless = true
 
@@ -6,8 +7,18 @@ headless = true
 gatherUsageStats = false
 
 [theme]
-primaryColor = "#D32639"
-backgroundColor = "#F7F8FA"
+base = "light"
+primaryColor = "#920024"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F7F5F2"
+textColor = "#1E1E1E"
+font = "Manrope, sans-serif"
+headingFont = "Manrope, sans-serif"
+borderColor = "#E0DCD8"
+baseRadius = "0.3rem"
+showWidgetBorder = true
+showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#F7F5F2"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#172638"
-font = "sans serif"

@@ -12,6 +12,7 @@ from .models import Organization, Scenario, ReviewDecision
 from .registry import Registry, Revision, changes, coverage, edit_entity
 from .reports import markdown
 from .store import Store
+from .presentation import apply_style, brand, page_header, section_heading, field_guide, consultation_note, sidebar_context
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,13 +36,13 @@ def identifier(name: str) -> str:
 
 def handoff_dot(org: Organization, dependencies) -> str:
     """Quoted DOT labels keep user text as graph data, never graph attributes."""
-    diagram = ['digraph handoffs {', 'rankdir=LR;', 'bgcolor="transparent";',
-               'node [shape=box, style="rounded,filled", fontname="sans-serif", color="#DCE1E8"];']
+    diagram = ['digraph handoffs {', 'rankdir=LR;', 'bgcolor="transparent";', 'edge [color="#920024", arrowsize=0.65];',
+               'node [shape=box, style="rounded,filled", fontname="Arial", color="#D6CDCA"];']
     reached = {rid for d in dependencies for rid in (d.from_responsibility, d.to_responsibility)}
     for rid in sorted(reached):
         owners = [p for p in org.personas if rid in p.responsibility_ids]
         title = label(org.responsibilities, rid) + '\n' + (' / '.join(p.name for p in owners) or 'OWNER MISSING')
-        color = '#FFFFFF' if owners else '#FFF0CF'
+        color = '#F7F5F2' if owners else '#F8E5D9'
         diagram.append(f'{json.dumps(rid)} [label={json.dumps(title)}, fillcolor="{color}"];')
     for dependency in dependencies:
         diagram.append(f'{json.dumps(dependency.from_responsibility)} -> {json.dumps(dependency.to_responsibility)};')
@@ -83,8 +84,8 @@ def audit_fields():
 
 def edit_registry(registry: Registry, base: Revision):
     org = base.organization
-    st.title('Know who to consult')
-    st.write('Maintain responsibilities and handoffs so operational questions reach the right people.')
+    page_header('THE ORGANIZATION', 'Put a name to the responsibility.',
+                'Keep the people, practical constraints and handoffs behind each review up to date.')
     diagnostics = coverage(org)
     missing = sum(issue['kind'] == 'Missing owner' for issue in diagnostics)
     cols = st.columns(3)
@@ -102,7 +103,8 @@ def edit_registry(registry: Registry, base: Revision):
     with persona_tab:
         st.caption('Remit, priorities and constraints provide organizational context. They remain unverified input; this rules engine selects by assigned responsibilities.')
         selected = st.selectbox('Stakeholder to edit', [None] + options(org.personas),
-                                format_func=lambda key: '＋ Create stakeholder' if key is None else label(org.personas, key), key='persona_selection')
+                                format_func=lambda key: '＋ Create stakeholder' if key is None else label(org.personas, key),
+                                placeholder='Create a stakeholder, or choose an existing one', key='persona_selection')
         item = next((p for p in org.personas if p.id == selected), None)
         with st.form(f'persona-{base.revision}-{selected}'):
             name = st.text_input('Stakeholder name', value=item.name if item else '')
@@ -124,7 +126,8 @@ def edit_registry(registry: Registry, base: Revision):
             commit(registry, base, 'personas', entity_id.strip(), payload, not item, editor, reason)
     with responsibility_tab:
         selected = st.selectbox('Responsibility to edit', [None] + options(org.responsibilities),
-            format_func=lambda key: '＋ Create responsibility' if key is None else label(org.responsibilities, key), key='responsibility_selection')
+            format_func=lambda key: '＋ Create responsibility' if key is None else label(org.responsibilities, key),
+            placeholder='Create a responsibility, or choose an existing one', key='responsibility_selection')
         item = next((r for r in org.responsibilities if r.id == selected), None)
         with st.form(f'responsibility-{base.revision}-{selected}'):
             name = st.text_input('Responsibility name', value=item.name if item else '')
@@ -158,7 +161,8 @@ def edit_registry(registry: Registry, base: Revision):
                 To=label(org.responsibilities, d.to_responsibility),
                 Why=d.explanation) for d in org.dependencies], hide_index=True, width='stretch')
         selected = st.selectbox('Handoff to edit', [None] + [d.id for d in org.dependencies],
-            format_func=lambda key: '＋ Create handoff' if key is None else key, key='handoff_selection')
+            format_func=lambda key: '＋ Create handoff' if key is None else key,
+            placeholder='Create a handoff, or choose an existing one', key='handoff_selection')
         item = next((d for d in org.dependencies if d.id == selected), None)
         with st.form(f'handoff-{base.revision}-{selected}'):
             entity_id = item.id if item else identifier('handoff')
@@ -182,7 +186,8 @@ def edit_registry(registry: Registry, base: Revision):
         if st.session_state.get('directory_selection') not in options(entities):
             st.session_state['directory_selection'] = None
         selected = st.selectbox('Item', [None] + options(entities),
-            format_func=lambda key: '＋ Create item' if key is None else label(entities, key), key='directory_selection')
+            format_func=lambda key: '＋ Create item' if key is None else label(entities, key),
+            placeholder='Create an item, or choose an existing one', key='directory_selection')
         item = next((entity for entity in entities if entity.id == selected), None)
         with st.form(f'directory-{base.revision}-{collection}-{selected}'):
             name = st.text_input('Name', value=item.name if item else '')
@@ -204,10 +209,11 @@ def show_run(store: Store, run):
         with st.expander('Assumptions supplied with this idea'):
             for assumption in run.scenario.assumptions:
                 st.write(assumption)
-    cols = st.columns(3)
-    cols[0].metric('People to consult', len(run.selections))
-    cols[1].metric('Questions to validate', len(run.findings))
-    cols[2].metric('Safety hypotheses', sum(f.category == 'safety' for f in run.findings))
+    with st.container(key='run-summary'):
+        cols = st.columns(3)
+        cols[0].metric('People to consult', len(run.selections))
+        cols[1].metric('Questions to validate', len(run.findings))
+        cols[2].metric('Safety hypotheses', sum(f.category == 'safety' for f in run.findings))
     if run.unmatched_tags:
         st.warning('No responsibility covers these topics: ' + ', '.join(run.unmatched_tags))
     if run.uncovered_responsibilities:
@@ -217,17 +223,19 @@ def show_run(store: Store, run):
     st.caption('All consequences below are hypotheses without supporting evidence. Additional stakeholders may be missing from the supplied registry and scope.')
     consultation_tab, finding_tab, handoff_tab = st.tabs(['Who to consult', 'Questions & review', 'Operational handoffs'])
     with consultation_tab:
-        for selection in run.selections:
+        for number, selection in enumerate(run.selections, 1):
             persona = next(p for p in org.personas if p.id == selection.persona_id)
-            with st.container(border=True):
-                st.subheader(persona.name)
-                st.caption(label(org.departments, persona.department_id))
+            with st.container():
+                questions = [question for finding in run.findings if finding.responsibility_id in persona.responsibility_ids
+                             for question in finding.open_questions]
+                consultation_note(number, persona.name, label(org.departments, persona.department_id), questions)
                 if persona.remit:
                     st.write(persona.remit)
                 if persona.priorities:
                     st.write('Priorities to check: ' + '; '.join(persona.priorities))
-                for reason in selection.reasons:
-                    st.write('↳ ' + reason)
+                with st.expander(f'Why consult {persona.name}?'):
+                    for reason in selection.reasons:
+                        st.write(reason)
                 if persona.constraints:
                     st.write('Constraints to check: ' + '; '.join(persona.constraints))
     reviews = store.reviews(run.id)
@@ -275,26 +283,39 @@ def show_run(store: Store, run):
 
 def explore(store: Store, base: Revision):
     org = base.organization
-    st.title('Explore an idea before the pilot')
-    st.write('Find the operational questions, people and handoffs worth investigating next.')
-    examples = sorted((ROOT / 'data/scenarios').glob('*.json'))
-    scenarios = [Scenario.model_validate_json(path.read_text()) for path in examples]
-    example = st.selectbox('Start with', ['custom'] + [scenario.id for scenario in scenarios],
-                           format_func=lambda key: 'Your own idea' if key == 'custom' else next(s.name for s in scenarios if s.id == key))
-    template = next((s for s in scenarios if s.id == example), None)
-    topic_options = sorted({tag for r in org.responsibilities for tag in r.tags} | (set(template.impact_tags) if template else set()))
-    with st.form(f'scenario-{base.revision}-{example}'):
-        name = st.text_input('Idea title', value=template.name if template else '')
-        description = st.text_area('What would change?', value=template.description if template else '')
-        st.caption('Choose the scope explicitly. Free-text descriptions are recorded but not interpreted by this offline engine.')
-        tags = st.multiselect('Affected topics', topic_options, default=template.impact_tags if template else [])
-        extra = st.text_input('Other topics — separate with commas', help='Unknown topics will appear as gaps rather than disappear.')
-        assets = st.multiselect('Affected assets', options(org.assets), default=template.asset_ids if template else [],
-                               format_func=lambda key: label(org.assets, key))
-        processes = st.multiselect('Affected processes', options(org.processes), default=template.process_ids if template else [],
-                                  format_func=lambda key: label(org.processes, key))
-        assumptions = st.text_area('What are we assuming? — one per line', value='\n'.join(template.assumptions) if template else '')
-        submitted = st.form_submit_button('Map operational questions', type='primary')
+    page_header('IDEA REVIEW / BEFORE THE PILOT', 'A closer look, before the pilot.',
+                'Work through an idea. Find the people and practical questions that deserve a conversation.')
+    workspace, guide = st.columns([2.1, 1], gap='large')
+    with guide:
+        field_guide()
+    with workspace:
+        examples = sorted((ROOT / 'data/scenarios').glob('*.json'))
+        scenarios = [Scenario.model_validate_json(path.read_text()) for path in examples]
+        example = st.selectbox('Start with', ['custom'] + [scenario.id for scenario in scenarios],
+            format_func=lambda key: 'Your own idea' if key == 'custom' else next(s.name for s in scenarios if s.id == key))
+        template = next((s for s in scenarios if s.id == example), None)
+        topic_options = sorted({tag for r in org.responsibilities for tag in r.tags} | (set(template.impact_tags) if template else set()))
+        with st.form(f'scenario-{base.revision}-{example}'):
+            section_heading('01', 'The idea')
+            name = st.text_input('Idea title', value=template.name if template else '',
+                                 placeholder='A short, practical name for the proposal')
+            description = st.text_area('What would change?', value=template.description if template else '', height=135,
+                placeholder='Describe what you want to introduce or do differently, and where it would happen.')
+            section_heading('02', 'Where it touches the operation')
+            tags = st.multiselect('Affected topics', topic_options, default=template.impact_tags if template else [],
+                                  format_func=lambda topic: topic.replace('_', ' ').capitalize())
+            st.caption('Choose at least one topic. This first version uses your selections to find responsibilities; the description is kept for the review.')
+            with st.expander('Assets, processes & other topics'):
+                assets = st.multiselect('Affected assets', options(org.assets), default=template.asset_ids if template else [],
+                                       format_func=lambda key: label(org.assets, key))
+                processes = st.multiselect('Affected processes', options(org.processes), default=template.process_ids if template else [],
+                                          format_func=lambda key: label(org.processes, key))
+                extra = st.text_input('Other topics — separate with commas', help='Topics with no matching responsibility will be shown as gaps.')
+            with st.expander('Assumptions to carry into the review', expanded=bool(template and template.assumptions)):
+                assumptions = st.text_area('What are we assuming? — one per line',
+                    value='\n'.join(template.assumptions) if template else '', height=95,
+                    placeholder='For example: installation would happen during scheduled maintenance.')
+            submitted = st.form_submit_button('Map operational questions', type='primary', width='stretch')
     if submitted:
         try:
             scenario = Scenario(id=template.id if template else 'user-idea', name=name.strip(), description=description.strip(),
@@ -308,12 +329,14 @@ def explore(store: Store, base: Revision):
             st.session_state['active_run'] = run.id
     if 'active_run' in st.session_state:
         st.divider()
-        st.caption('Saved result below. Changes to the idea or knowledge take effect when you map again.')
+        section_heading('03', 'Your consultation brief')
+        st.caption('Saved result below. Edit the idea or knowledge and map again to create an updated review.')
         show_run(store, store.load(st.session_state['active_run']))
 
 
 def change_history(registry: Registry, store: Store):
-    st.title('How organizational knowledge changed')
+    page_header('KNOWLEDGE HISTORY', 'A record of what changed.',
+                'Follow the decisions behind the organization, then see what they mean for an earlier idea.')
     history = registry.history()
     st.dataframe(history, hide_index=True, width='stretch')
     revision = st.selectbox('Inspect revision', [row['revision'] for row in history])
@@ -350,7 +373,8 @@ def change_history(registry: Registry, store: Store):
 
 
 def main():
-    st.set_page_config(page_title='Transdev · Operational Sounding Board', page_icon='↗', layout='wide')
+    st.set_page_config(page_title='Transdev · Sounding board', page_icon=str(ROOT / 'transdev/assets/transdev-logo.svg'), layout='wide')
+    apply_style()
     try:
         store = Store(os.environ.get('TRANSDEV_DB', 'local/analyses.sqlite3'))
         registry = Registry(store)
@@ -360,15 +384,15 @@ def main():
             st.session_state['registry_base'] = registry.load().model_dump()
         base = Revision.model_validate(st.session_state['registry_base'])
         with st.sidebar:
-            st.title('Transdev')
-            st.caption('DIGITAL SOUNDING BOARD')
-            page = st.radio('Workspace', ['Explore an idea', 'Organization', 'Saved reviews', 'Change history'])
-            st.divider()
-            st.caption(f'Knowledge revision {base.revision} · offline rules')
+            brand()
+            page = st.radio('Workspace', ['Explore an idea', 'Organization', 'Saved reviews', 'Change history'],
+                format_func=lambda value: {'Explore an idea': 'Idea workspace', 'Organization': 'People & responsibilities',
+                    'Saved reviews': 'Saved reviews', 'Change history': 'Knowledge history'}[value], label_visibility='collapsed')
+            sidebar_context(base.revision)
             if st.button('Refresh knowledge'):
                 st.session_state['registry_base'] = registry.load().model_dump()
                 st.rerun()
-            st.info('Illustrative organization. User edits are unverified inputs. No real Transdev evidence is included.')
+            st.caption('Developed by Youssef Naitali · Challenge prototype')
         if 'notice' in st.session_state:
             st.success(st.session_state.pop('notice'))
         if page == 'Organization':
@@ -376,7 +400,8 @@ def main():
         elif page == 'Change history':
             change_history(registry, store)
         elif page == 'Saved reviews':
-            st.title('Return to an operational review')
+            page_header('SAVED REVIEWS', 'Pick up the conversation.',
+                        'Return to a proposal, review its open questions or take a report to the people involved.')
             runs = store.list_runs()
             if runs:
                 run_id = st.selectbox('Saved analysis', [row['id'] for row in runs],
