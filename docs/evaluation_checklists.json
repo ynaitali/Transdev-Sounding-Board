@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "status": "Developer-authored provisional review assumptions, not verified facts or independent ground truth",
+  "generation_access": "Not read by the engine; keep outside any future generation/retrieval context",
+  "scenarios": {
+    "fragrance_dispenser": ["Installation and power ownership", "Consumables and depot cleaning handoff", "Sensory exposure and opt-out", "Hazard review before pilot"],
+    "control_room_alerts": ["Urgent incident prioritization", "Shift handover", "Driver instruction handoff", "Rollback and failure handling"],
+    "audio_announcements": ["Accessible alternatives", "Onboard system integration", "Driver workload", "Disruption and incorrect-message handling"],
+    "workshop_shift": ["Maintenance roster ownership", "Timetable and vehicle availability", "Shift handover and fatigue constraints", "Workshop capacity"]
+  }
+}

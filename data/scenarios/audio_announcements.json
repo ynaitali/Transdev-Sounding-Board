@@ -1,0 +1,13 @@
+{
+  "id": "audio_announcements",
+  "name": "Passenger audio announcements",
+  "description": "Change onboard audio announcements.",
+  "impact_tags": [
+    "audio",
+    "accessibility",
+    "driver_workload"
+  ],
+  "assumptions": [
+    "Existing audio integration is unknown."
+  ]
+}

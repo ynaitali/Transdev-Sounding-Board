@@ -1,0 +1,12 @@
+{
+  "id": "control_room_alerts",
+  "name": "Control-room notifications",
+  "description": "Change notification presentation in the control room.",
+  "impact_tags": [
+    "dispatch",
+    "alerts"
+  ],
+  "assumptions": [
+    "The change may affect operational incident notifications."
+  ]
+}

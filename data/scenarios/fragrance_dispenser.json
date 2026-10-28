@@ -1,0 +1,14 @@
+{
+  "id": "fragrance_dispenser",
+  "name": "Bus fragrance dispenser",
+  "description": "Explore installing fragrance dispensers on buses.",
+  "impact_tags": [
+    "hardware",
+    "power",
+    "consumables",
+    "air_quality"
+  ],
+  "assumptions": [
+    "Equipment would be fitted inside a bus; no design or hazard evidence supplied."
+  ]
+}

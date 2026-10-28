@@ -1,0 +1,12 @@
+{
+  "id": "workshop_shift",
+  "name": "Workshop shift scheduling",
+  "description": "Change workshop scheduling for overnight maintenance.",
+  "impact_tags": [
+    "scheduling",
+    "maintenance_roster"
+  ],
+  "assumptions": [
+    "Workshop staffing and current shift constraints are unknown."
+  ]
+}

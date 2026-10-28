@@ -1,0 +1,315 @@
+{
+  "id": "illustrative-org",
+  "name": "Illustrative transport operator",
+  "departments": [
+    {
+      "id": "workshop",
+      "name": "Fleet maintenance"
+    },
+    {
+      "id": "cleaning",
+      "name": "Depot cleaning"
+    },
+    {
+      "id": "driver",
+      "name": "Drivers"
+    },
+    {
+      "id": "access",
+      "name": "Accessibility representative"
+    },
+    {
+      "id": "safety",
+      "name": "Safety assurance"
+    },
+    {
+      "id": "it",
+      "name": "Onboard IT"
+    },
+    {
+      "id": "control",
+      "name": "Control room"
+    },
+    {
+      "id": "planning",
+      "name": "Service planning"
+    }
+  ],
+  "assets": [
+    {
+      "id": "bus",
+      "name": "Bus"
+    },
+    {
+      "id": "onboard_it",
+      "name": "Onboard It"
+    },
+    {
+      "id": "control_console",
+      "name": "Control Console"
+    },
+    {
+      "id": "timetable",
+      "name": "Timetable"
+    }
+  ],
+  "processes": [
+    {
+      "id": "installation",
+      "name": "Installation"
+    },
+    {
+      "id": "cleaning",
+      "name": "Cleaning"
+    },
+    {
+      "id": "driving",
+      "name": "Driving"
+    },
+    {
+      "id": "passenger_service",
+      "name": "Passenger Service"
+    },
+    {
+      "id": "assurance",
+      "name": "Assurance"
+    },
+    {
+      "id": "it_changes",
+      "name": "It Changes"
+    },
+    {
+      "id": "dispatch",
+      "name": "Dispatch"
+    },
+    {
+      "id": "planning",
+      "name": "Planning"
+    }
+  ],
+  "responsibilities": [
+    {
+      "id": "maintenance",
+      "name": "Fleet maintenance",
+      "tags": [
+        "hardware",
+        "power"
+      ],
+      "asset_ids": [
+        "bus"
+      ],
+      "process_ids": [
+        "installation"
+      ],
+      "question": "Who installs and powers the equipment, and which workshop owns servicing?",
+      "consequence": "Could installation or power demand interfere with vehicle availability?",
+      "category": "operations"
+    },
+    {
+      "id": "cleaning",
+      "name": "Depot cleaning",
+      "tags": [
+        "consumables",
+        "cleaning"
+      ],
+      "asset_ids": [
+        "bus"
+      ],
+      "process_ids": [
+        "cleaning"
+      ],
+      "question": "Who replenishes consumables and coordinates access with cleaners?",
+      "consequence": "Consumable replacement or cleaning could add depot work and downtime.",
+      "category": "operations"
+    },
+    {
+      "id": "driving",
+      "name": "Drivers",
+      "tags": [
+        "driver_workload"
+      ],
+      "asset_ids": [
+        "bus"
+      ],
+      "process_ids": [
+        "driving"
+      ],
+      "question": "How will the change affect the driver during routine and disrupted service?",
+      "consequence": "Changes could increase workload over a full shift.",
+      "category": "safety"
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility representative",
+      "tags": [
+        "accessibility",
+        "audio",
+        "air_quality"
+      ],
+      "asset_ids": [
+        "bus"
+      ],
+      "process_ids": [
+        "passenger_service"
+      ],
+      "question": "Which sensory or functional constraints require an alternative or opt-out?",
+      "consequence": "Sensory exposure or unavailable alternatives could exclude some passengers.",
+      "category": "accessibility"
+    },
+    {
+      "id": "safety",
+      "name": "Safety assurance",
+      "tags": [
+        "air_quality",
+        "safety"
+      ],
+      "asset_ids": [
+        "bus"
+      ],
+      "process_ids": [
+        "assurance"
+      ],
+      "question": "What hazard assessment and stop criteria are required before a pilot?",
+      "consequence": "Exposure, installation or distraction could introduce a safety hazard.",
+      "category": "safety"
+    },
+    {
+      "id": "it",
+      "name": "Onboard IT",
+      "tags": [
+        "onboard_it",
+        "audio"
+      ],
+      "asset_ids": [
+        "onboard_it"
+      ],
+      "process_ids": [
+        "it_changes"
+      ],
+      "question": "Which interfaces, power isolation and rollback arrangements need testing?",
+      "consequence": "Integration or failures could disrupt existing onboard systems.",
+      "category": "technology"
+    },
+    {
+      "id": "dispatch",
+      "name": "Control room",
+      "tags": [
+        "dispatch",
+        "alerts"
+      ],
+      "asset_ids": [
+        "control_console"
+      ],
+      "process_ids": [
+        "dispatch"
+      ],
+      "question": "How are urgent alerts prioritized and handed over across shifts?",
+      "consequence": "Alert changes could obscure urgent incidents or increase response workload.",
+      "category": "safety"
+    },
+    {
+      "id": "planning",
+      "name": "Service planning",
+      "tags": [
+        "scheduling"
+      ],
+      "asset_ids": [
+        "timetable"
+      ],
+      "process_ids": [
+        "planning"
+      ],
+      "question": "Which scheduling constraints and downstream service commitments must be checked?",
+      "consequence": "Operational changes could undermine timetable feasibility.",
+      "category": "operations"
+    }
+  ],
+  "personas": [
+    {
+      "id": "workshop",
+      "name": "Fleet maintenance",
+      "department_id": "workshop",
+      "responsibility_ids": [
+        "maintenance"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "name": "Depot cleaning",
+      "department_id": "cleaning",
+      "responsibility_ids": [
+        "cleaning"
+      ]
+    },
+    {
+      "id": "driver",
+      "name": "Drivers",
+      "department_id": "driver",
+      "responsibility_ids": [
+        "driving"
+      ]
+    },
+    {
+      "id": "access",
+      "name": "Accessibility representative",
+      "department_id": "access",
+      "responsibility_ids": [
+        "accessibility"
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "Safety assurance",
+      "department_id": "safety",
+      "responsibility_ids": [
+        "safety"
+      ]
+    },
+    {
+      "id": "it",
+      "name": "Onboard IT",
+      "department_id": "it",
+      "responsibility_ids": [
+        "it"
+      ]
+    },
+    {
+      "id": "control",
+      "name": "Control room",
+      "department_id": "control",
+      "responsibility_ids": [
+        "dispatch"
+      ]
+    },
+    {
+      "id": "planning",
+      "name": "Service planning",
+      "department_id": "planning",
+      "responsibility_ids": [
+        "planning"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "installation-cleaning",
+      "from_responsibility": "maintenance",
+      "to_responsibility": "cleaning",
+      "explanation": "Coordinate installation and service access with depot cleaning."
+    },
+    {
+      "id": "dispatch-driving",
+      "from_responsibility": "dispatch",
+      "to_responsibility": "driving",
+      "explanation": "Control-room instructions require a workable driver handoff."
+    }
+  ],
+  "sources": [
+    {
+      "id": "illustrative-design",
+      "name": "Developer-authored fixture",
+      "description": "Illustrative responsibilities and prompts; no authorized Transdev organizational facts.",
+      "provenance": "illustrative"
+    }
+  ]
+}
