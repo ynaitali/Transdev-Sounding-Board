@@ -53,3 +53,6 @@ No browser automation dependency is introduced; tests simulate the app, not brow
 Asset snapshot SHA-256 (downloaded 2026-10-28):
 - `Manrope.ttf`: `3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6`
 - `transdev-logo.svg`: `d6b016a52a83d884d083e7bf9d710020c04d2f91525829838134ae757c5f1fae`
+
+Upstream logo/license formatting is retained byte-for-byte (including trailing spacing); `.gitattributes`
+exempts only these two files from whitespace warnings. Project source and CSS retain normal whitespace checks.
