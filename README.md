@@ -1,10 +1,34 @@
 # Transdev Digital Sounding Board
 
 An offline first CLI for exploring operational consequences of innovations. Built by Youssef Naitali.
-**Milestone 1:** illustrative role matching, responsibility dependencies, explicit hypothesis reports and persistent human review.
+**Milestone 2:** a local workbench for editable organizational knowledge, explainable consultation maps, explicit hypotheses and persistent human review.
 No real Transdev organizational or personal data, model calls, outcome predictions, or claims of prior deployments.
 
-## Ubuntu setup
+## Open the local workbench
+
+```bash
+cd ~/projects/transdev-sounding-board
+source .venv/bin/activate
+python -m pip install -r requirements-ui.lock
+python -m pip install -e '.[ui]'
+streamlit run app.py
+```
+
+Open **http://127.0.0.1:8501**. No account, API key or supplier subscription is needed.
+The server binds to localhost; usage telemetry is disabled in `.streamlit/config.toml`.
+Keep it on your workstation: there is no multi-user authentication or production hosting yet.
+
+- **Explore an idea:** use a fixture or write your own idea; select affected topics/assets/processes, then map operational questions.
+- **Organization:** create or edit stakeholder remits, priorities, constraints, responsibilities, departments, assets and handoffs through forms.
+- **Saved reviews:** return to findings, accept/dismiss/comment, and download Markdown or complete JSON records. Safety hypotheses remain visible after dismissal.
+- **Change history:** inspect who changed what and why, download a knowledge snapshot, or preview how a revision changes consultation for a saved idea.
+
+The first visit seeds an illustrative registry once. Edits are saved as new SQLite revisions and never overwrite previous analyses.
+Your name and a reason are required for knowledge changes. If another session saves first, refresh knowledge and reapply your edit.
+Removing a referenced responsibility/asset/department is blocked until its relationships are reassigned.
+New entity references are created automatically. Persona context is inspectable input; the offline engine selects by responsibility scope and does not reason about free text yet.
+
+## Ubuntu CLI setup
 
 Run from the project root (Python 3.12+; install `python3-venv` if unavailable):
 
@@ -23,7 +47,9 @@ transdev analyze data/scenarios/workshop_shift.json
 Initial installation needs a package index; subsequent analysis runs entirely offline. No AWS credentials needed.
 `python -m transdev.cli` is equivalent to `transdev`.
 The CLI prints a deterministic run ID. SQLite is saved to `local/analyses.sqlite3`; JSON and Markdown to `local/reports/`.
-Default knowledge is inspectable in `data/personas/roles.json`. JSON editing is supported; self-service persona management is planned.
+Default knowledge is inspectable in `data/personas/roles.json`. The workbench edits a versioned SQLite copy; it never modifies the checked-in fixture JSON.
+Use `transdev analyze data/scenarios/workshop_shift.json --registry` to analyze with the current saved registry.
+Without `--registry`, the CLI continues using the JSON fixture (or explicit `--organization` file).
 
 ## Create, review and export
 
@@ -48,7 +74,7 @@ Scenario creation refuses to overwrite an existing file. Keep private inputs and
 Selection depends on explicit input tags/assets/processes and the supplied organization; free text is not semantically interpreted.
 Consequences are reusable responsibility prompts, not AI-generated predictions. All are hypotheses with no supporting evidence yet.
 Selecting no matching roles or reporting no tag gaps does not establish complete coverage.
-There is no UI, authentication, evidence retrieval, self-service persona editor, model provider, or production deployment.
+There is no authentication, evidence retrieval, model provider, semantic scenario understanding or production deployment.
 Local SQLite and exports rely on workstation filesystem permissions; do not expose this CLI as a service.
 
 See [architecture](docs/ARCHITECTURE.md), [validation](docs/VALIDATION.md),

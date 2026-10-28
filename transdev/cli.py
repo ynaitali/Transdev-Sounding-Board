@@ -7,6 +7,7 @@ from .engine import analyze
 from .models import Organization, Scenario, ReviewDecision
 from .reports import markdown
 from .store import Store
+from .registry import Registry
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Offline illustrative stakeholder analysis")
@@ -17,8 +18,11 @@ def main(argv=None):
     new.add_argument("--description", required=True); new.add_argument("--tags", nargs="+", required=True)
     new.add_argument("--assumption", action="append", default=[])
     analysis = commands.add_parser("analyze")
-    analysis.add_argument("scenario"); analysis.add_argument("--organization", default="data/personas/roles.json")
+    analysis.add_argument("scenario")
+    knowledge = analysis.add_mutually_exclusive_group()
+    knowledge.add_argument("--organization", default="data/personas/roles.json")
     analysis.add_argument("--out", default="local/reports")
+    knowledge.add_argument("--registry", action="store_true", help="use current persistent organization instead of JSON")
     review = commands.add_parser("review")
     review.add_argument("run_id"); review.add_argument("finding_id")
     review.add_argument("decision", choices=["accept", "dismiss", "comment"])
@@ -40,7 +44,8 @@ def main(argv=None):
             print("Review saved; evidence status remains unchanged.")
             return 0
         if args.command == "analyze":
-            organization = Organization.model_validate_json(Path(args.organization).read_text())
+            organization = (Registry(store).load().organization if args.registry else
+                            Organization.model_validate_json(Path(args.organization).read_text()))
             scenario = Scenario.model_validate_json(Path(args.scenario).read_text())
             run = analyze(organization, scenario)
             store.save(run)

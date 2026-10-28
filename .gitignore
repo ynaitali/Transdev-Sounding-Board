@@ -14,3 +14,5 @@ local/
 *.sqlite3
 *.sqlite3-*
 private/
+
+.streamlit/secrets.toml

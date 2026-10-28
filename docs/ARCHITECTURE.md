@@ -20,6 +20,26 @@ SQLite is local, unencrypted, and has no user authentication; reviewer names are
 Human edits to database files are outside the application's audit guarantee. No network service is deployed.
 Rule version must change whenever generation semantics change. Existing run snapshots stay reproducible and reviewable.
 
-Next: persisted editable organizational knowledge, then a narrow ModelProvider interface with deterministic mock and optional Bedrock implementation.
+## Versioned knowledge and local interface
+
+`registry.py` stores append-only organization revisions in the same SQLite database as runs.
+Each revision records the complete validated graph, author, reason and database timestamp.
+The registry is seeded once, not reloaded from fixtures on each visit. Edits validate every graph reference.
+`BEGIN IMMEDIATE` plus expected revision comparison atomically rejects stale writes. No-op saves create no extra revision.
+Removed stakeholders can expose ownerless responsibilities; these are visible administrative questions, not silently repaired.
+Shared ownership is a prompt to clarify handoffs, not an automatically inferred conflict.
+Historical run payloads remain unchanged. New optional persona remit/priorities/constraints fields default to empty when loading older snapshots.
+
+`app.py` launches `ui.py`: native Streamlit forms, consultation cards, directed handoff diagrams, knowledge history,
+comparison previews, human review and downloads. Graph labels are JSON-quoted strings; imported text is never evaluated as code or HTML.
+Comparison previews rerun the same saved idea against a selected revision, without saving/replacing its original analysis.
+They show selection and tag-gap changes, not an accuracy score. The CLI can opt into saved knowledge with `--registry`.
+The core remains installable without UI dependencies; AppTest verifies real form and session behavior without a browser.
+
+UI settings bind localhost and disable usage telemetry. `.streamlit/secrets.toml`, databases and generated reports are ignored.
+`TRANSDEV_DB` can select a different local database for testing or isolated workspaces. No authorization layer or encrypted storage is claimed.
+Reviewer/editor names are audit annotations, not authenticated identities. The organization and user edits remain unverified illustrative inputs.
+
+Next: a narrow ModelProvider interface with deterministic mock and optional Bedrock implementation.
 Keep structured model reasoning separate from deterministic matching. Do not assume Bedrock model availability or credentials.
 Simple source metadata/search precedes any vector index. No external integrations required for the PoC.

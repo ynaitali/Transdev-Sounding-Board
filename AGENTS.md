@@ -3,7 +3,7 @@ Build an evidence-aware operational stakeholder analysis application for Transde
 Youssef Naitali is the sole developer. Preserve existing work and implement small verified milestones.
 
 - Python 3.12+, Pydantic domain schemas, deterministic engine, SQLite local persistence; interfaces stay separate.
-- Test: `.venv/bin/python -m unittest discover -v`. Run all four fixture scenarios after engine changes.
+- Test: `.venv/bin/python -m unittest discover -v` (install `requirements-ui.lock` to include AppTest). Run all four fixture scenarios after engine changes.
 - Keep rules distinct from future model reasoning. No multi-agent debate, simulation or cloud infrastructure without demonstrated need.
 - Facts, user assumptions, hypotheses and verified findings must remain distinct. No invented evidence, confidence percentages, prior customers or validation results.
 - Review acceptance is not evidence verification. Safety hypotheses remain visible without evidence.
@@ -12,3 +12,5 @@ Youssef Naitali is the sole developer. Preserve existing work and implement smal
 - Keep snapshots and append-only review history. Default outputs belong in ignored `local/`.
 - Update focused documentation and tests when behavior changes. Check diffs, secrets and dependencies before committing.
 - Non-goals this milestone: passenger prediction, persona conversation simulation, deployment, RAG and model inference.
+
+- Local UI: `.venv/bin/streamlit run app.py`; bind localhost and disable telemetry. Keep UI optional; never reseed an edited registry or overwrite historical snapshots. Reject stale edits via revision checks.

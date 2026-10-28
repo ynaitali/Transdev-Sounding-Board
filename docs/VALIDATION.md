@@ -46,3 +46,23 @@ using the same scenarios and comparable model settings. Record issue coverage, u
 missed roles, dependencies, citation support, unknown handling, repeat stability, elapsed time and approximate cost.
 No model baseline, cost benchmark or RAG evaluation was run in this milestone.
 Use separate development and held-out cases; reserve historical outcomes for project-level evaluation and prevent leakage.
+
+## Milestone 2 — local workbench and versioned registry
+
+- **24 passing tests**: the original 11, eight registry tests and five Streamlit AppTest workflows.
+- Registry tests verify one-time initialization, retained revisions, required audit fields, identity protection,
+  stale-session rejection, no-op saves, reference-safe removals, explicit ownership gaps and unchanged historical analyses.
+- UI tests create/edit/remove stakeholders, reject missing audit fields, recover after stale writes, reject referenced removals,
+  add a responsibility/owner/handoff/department, review a safety hypothesis and inspect saved results and comparison previews.
+- The workshop case demonstrates that adding a roster responsibility and owner removes that explicit tag gap in new analysis;
+  the original saved result retains the gap. This is correct editing behavior, not measured analytical accuracy.
+- All four fixture scenarios still run through the installed CLI (4/2/3/1 selected roles).
+- `pip check`: no broken requirements. `pip-audit --disable-pip --no-deps -r requirements-ui.lock`: no known vulnerabilities after upgrading Streamlit/Pillow.
+  The initial audit found 39 Pillow advisories; none were suppressed. Pins are not artifact hashes; advisory databases are not exhaustive.
+- Streamlit server starts bound to `127.0.0.1:8501`; initial sandbox socket permission error was resolved with approved local execution.
+- AppTest exercises state and output, not visual browser rendering, accessibility compliance or usability with Transdev users.
+- CI tests both the lean CLI installation and the optional UI installation. Remote results are checked after push.
+
+Evidence retrieval, model-generated reasoning, actual Transdev responsibilities and independent ground truth remain absent.
+Persona remit/priorities/constraints are stored context, not a claim that the deterministic rules reason about that context.
+No representative user study or competition outcome is claimed.

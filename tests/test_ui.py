@@ -1,0 +1,143 @@
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+try:
+    from streamlit.testing.v1 import AppTest
+except ImportError:
+    AppTest = None
+from transdev.registry import Registry
+from transdev.store import Store
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def widget(elements, label, index=0):
+    return [element for element in elements if element.label == label][index]
+
+@unittest.skipIf(AppTest is None, 'Install the ui extra to run interface tests')
+class InterfaceTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = f'{self.temp.name}/ui.sqlite3'
+        env = patch.dict(os.environ, {'TRANSDEV_DB': self.path})
+        env.start(); self.addCleanup(env.stop)
+        self.app = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=15).run()
+        self.assertFalse(self.app.exception)
+
+    def page(self, name):
+        self.app.sidebar.radio[0].set_value(name).run()
+        self.assertFalse(self.app.exception)
+
+    def test_idea_review_and_saved_export_workflow(self):
+        widget(self.app.selectbox, 'Start with').set_value('fragrance_dispenser').run()
+        widget(self.app.button, 'Map operational questions').click().run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(self.app.metric[0].value, '4')
+        self.assertTrue(any('HYPOTHESIS' in c.value for c in self.app.caption))
+        widget(self.app.selectbox, 'Decision').set_value('dismiss')
+        widget(self.app.text_input, 'Your name').set_value('Test reviewer')
+        widget(self.app.text_area, 'Review note').set_value('Needs evidence before pilot')
+        widget(self.app.button, 'Save review').click().run()
+        self.assertFalse(self.app.exception)
+        store = Store(self.path); run_id = store.list_runs()[0]['id']
+        self.assertEqual(store.reviews(run_id)[0].decision, 'dismiss')
+        self.assertTrue(any('SAFETY' in exp.label and 'dismiss' in exp.label for exp in self.app.expander))
+        self.page('Saved reviews')
+        self.assertEqual(self.app.metric[0].value, '4')
+        self.assertTrue(all(f.evidence_status == 'hypothesis' for f in store.load(run_id).findings))
+
+    def test_persona_create_edit_remove_and_required_audit(self):
+        self.page('Organization')
+        widget(self.app.text_input, 'Stakeholder name').set_value('Depot supervisor')
+        widget(self.app.multiselect, 'Responsibilities').set_value(['cleaning'])
+        widget(self.app.button, 'Save stakeholder').click().run()
+        self.assertTrue(self.app.error)  # audit fields are required
+        widget(self.app.text_input, 'Your name', 0).set_value('Administrator')
+        widget(self.app.text_input, 'Why are you changing this?', 0).set_value('Add consultation owner')
+        widget(self.app.button, 'Save stakeholder').click().run()
+        self.assertFalse(self.app.exception)
+        registry = Registry(Store(self.path))
+        self.assertEqual(registry.load().revision, 2)
+        created_id = next(p.id for p in registry.load().organization.personas if p.name == 'Depot supervisor')
+        widget(self.app.selectbox, 'Stakeholder to edit').set_value(created_id).run()
+        self.assertEqual(widget(self.app.text_input, 'Stakeholder name').value, 'Depot supervisor')
+        widget(self.app.text_input, 'Stakeholder name').set_value('Depot coordinator')
+        widget(self.app.text_input, 'Your name', 0).set_value('Administrator')
+        widget(self.app.text_input, 'Why are you changing this?', 0).set_value('Clarify remit')
+        widget(self.app.button, 'Save stakeholder').click().run()
+        self.assertEqual(registry.load().revision, 3)
+        widget(self.app.text_input, 'Your name', 0).set_value('Administrator')
+        widget(self.app.text_input, 'Why are you changing this?', 0).set_value('Remove duplicate role')
+        widget(self.app.button, 'Remove stakeholder').click().run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(registry.load().revision, 4)
+        self.assertNotIn(created_id, [p.id for p in registry.load().organization.personas])
+        self.page('Change history')
+        self.assertTrue(self.app.dataframe)
+
+    def test_stale_editor_is_blocked_and_refresh_recovers(self):
+        self.page('Organization')
+        registry = Registry(Store(self.path))
+        original = registry.load()
+        raw = original.organization.model_dump(); raw['personas'][0]['name'] = 'Updated elsewhere'
+        from transdev.models import Organization
+        registry.save(Organization.model_validate(raw), expected_revision=1, editor='Other editor', reason='Change owner')
+        widget(self.app.selectbox, 'Stakeholder to edit').set_value('workshop').run()
+        self.assertEqual(widget(self.app.text_input, 'Stakeholder name').value, 'Fleet maintenance')
+        widget(self.app.text_input, 'Your name', 0).set_value('Administrator')
+        widget(self.app.text_input, 'Why are you changing this?', 0).set_value('Stale update')
+        widget(self.app.button, 'Save stakeholder').click().run()
+        self.assertTrue(any('another session' in error.value for error in self.app.error))
+        self.assertEqual(registry.load().revision, 2)
+        widget(self.app.button, 'Refresh knowledge').click().run()
+        self.assertEqual(widget(self.app.text_input, 'Stakeholder name').value, 'Updated elsewhere')
+
+    def test_invalid_relationship_removal_is_blocked(self):
+        self.page('Organization')
+        widget(self.app.selectbox, 'Responsibility to edit').set_value('maintenance').run()
+        widget(self.app.text_input, 'Your name', 1).set_value('Administrator')
+        widget(self.app.text_input, 'Why are you changing this?', 1).set_value('Attempt removal')
+        widget(self.app.button, 'Remove responsibility').click().run()
+        self.assertTrue(self.app.error)
+        self.assertEqual(Registry(Store(self.path)).load().revision, 1)
+
+    def test_responsibility_handoff_directory_and_change_preview(self):
+        widget(self.app.selectbox, 'Start with').set_value('workshop_shift').run()
+        widget(self.app.button, 'Map operational questions').click().run()
+        self.page('Organization')
+        widget(self.app.text_input, 'Responsibility name').set_value('Workshop staffing')
+        widget(self.app.text_input, 'Topics — separate with commas').set_value('maintenance_roster')
+        widget(self.app.text_area, 'Question to investigate').set_value('Who checks shift capacity?')
+        widget(self.app.text_area, 'Possible consequence — hypothesis').set_value('Maintenance could be understaffed.')
+        widget(self.app.text_input, 'Your name', 1).set_value('Administrator')
+        widget(self.app.text_input, 'Why are you changing this?', 1).set_value('Cover the roster gap')
+        widget(self.app.button, 'Save responsibility').click().run()
+        registry = Registry(Store(self.path))
+        responsibility = next(r for r in registry.load().organization.responsibilities if r.name == 'Workshop staffing')
+        widget(self.app.selectbox, 'Stakeholder to edit').set_value('workshop').run()
+        widget(self.app.multiselect, 'Responsibilities').set_value(['maintenance', responsibility.id])
+        widget(self.app.text_input, 'Your name', 0).set_value('Administrator')
+        widget(self.app.text_input, 'Why are you changing this?', 0).set_value('Assign consultation owner')
+        widget(self.app.button, 'Save stakeholder').click().run()
+        widget(self.app.selectbox, 'From responsibility').set_value(responsibility.id)
+        widget(self.app.selectbox, 'Requires consultation with').set_value('planning')
+        widget(self.app.text_area, 'Why is this handoff needed?').set_value('Confirm vehicle availability.')
+        widget(self.app.text_input, 'Your name', 2).set_value('Administrator')
+        widget(self.app.text_input, 'Why are you changing this?', 2).set_value('Connect workshop and planning')
+        widget(self.app.button, 'Save handoff').click().run()
+        widget(self.app.text_input, 'Name').set_value('Operations assurance')
+        widget(self.app.text_input, 'Your name', 3).set_value('Administrator')
+        widget(self.app.text_input, 'Why are you changing this?', 3).set_value('Add department')
+        widget(self.app.button, 'Save item').click().run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(registry.load().revision, 5)
+        self.page('Change history')
+        widget(self.app.button, 'Preview consultation changes').click().run()
+        self.assertFalse(self.app.exception)
+        self.assertTrue(any('Fleet maintenance' == item.value for item in self.app.markdown))
+        self.assertTrue(any('Topics still uncovered: none' in item.value for item in self.app.markdown))
+        store = Store(self.path)
+        self.assertEqual(len(store.list_runs()), 1)  # Preview does not replace saved analysis.
+        self.assertEqual(store.load(store.list_runs()[0]['id']).unmatched_tags, ['maintenance_roster'])

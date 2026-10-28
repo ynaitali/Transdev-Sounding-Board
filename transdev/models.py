@@ -21,6 +21,9 @@ class Responsibility(Entity):
 class Persona(Entity):
     department_id: Text
     responsibility_ids: list[Text] = Field(min_length=1)
+    remit: str = ""
+    priorities: list[Text] = []
+    constraints: list[Text] = []
 
 class Dependency(Model):
     id: Text
@@ -53,14 +56,17 @@ class Organization(Entity):
             self.departments, self.assets, self.processes, self.responsibilities,
             self.personas, self.dependencies, self.sources))
         for role in self.personas:
-            if role.department_id not in departments or not set(role.responsibility_ids) <= responsibilities:
-                raise ValueError("unknown persona relationship")
+            if role.department_id not in departments:
+                raise ValueError(f"{role.name} references a missing department. Reassign the stakeholder first.")
+            missing = set(role.responsibility_ids) - responsibilities
+            if missing:
+                raise ValueError(f"{role.name} references missing responsibilities: {', '.join(sorted(missing))}. Reassign the stakeholder first.")
         for responsibility in self.responsibilities:
             if not set(responsibility.asset_ids) <= assets or not set(responsibility.process_ids) <= processes:
-                raise ValueError("unknown asset/process")
+                raise ValueError(f"{responsibility.name} references a missing asset or process. Update that responsibility first.")
         for dependency in self.dependencies:
             if {dependency.from_responsibility, dependency.to_responsibility} - responsibilities:
-                raise ValueError("unknown dependency responsibility")
+                raise ValueError(f"Handoff {dependency.id} references a missing responsibility. Update or remove that handoff first.")
         return self
 
 class Scenario(Entity):

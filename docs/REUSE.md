@@ -6,7 +6,7 @@ No starter source or archive was available; this foundation was reconstructed. N
 | --- | --- | --- |
 | Pydantic | 2.14.1 / MIT | Selected: strict schemas and JSON validation avoid custom infrastructure. Python 3.12 installed successfully. [Package](https://pypi.org/project/pydantic/), [license](https://github.com/pydantic/pydantic/blob/main/LICENSE). |
 | SQLite, unittest, argparse, hashlib | Python 3.12.3 standard library / Python distribution licenses; SQLite public domain | Selected: local transactions, tests, CLI and reproducible identities without services. [SQLite](https://www.sqlite.org/copyright.html), [Python](https://docs.python.org/3/library/). |
-| Streamlit | Version not selected / Apache-2.0 | Evaluated public project and license; deferred until persistent editing workflow is ready. Larger installation/UI surface is unnecessary for this CLI slice. [Repository](https://github.com/streamlit/streamlit), [terms](https://streamlit.io/terms-of-use). |
+| Streamlit | 1.66.1 / Apache-2.0 | Selected as an optional local UI: native forms, downloads, charts and AppTest avoid custom web infrastructure. Python 3.12 installation and form tests pass. [Repository](https://github.com/streamlit/streamlit), [terms](https://streamlit.io/terms-of-use). |
 | pip-audit | 2.10.1 / Apache-2.0 | Development-only dependency auditor, not an application dependency. [Repository](https://github.com/pypa/pip-audit). |
 | NetworkX, boto3, vector databases | Not installed or version-selected | Deferred: simple adjacency traversal is enough; no model/cloud access needed. License/maintenance review required before introducing them. |
 | TopicGPT, RAGChecker | Not installed or version-selected | Deferred: no evidence corpus or RAG yet. No code reused; full license/security/compatibility review remains pending. [TopicGPT](https://github.com/chtmp223/topicGPT), [RAGChecker](https://github.com/amazon-science/RAGChecker). |
@@ -17,3 +17,21 @@ Pydantic parses local data and does not require a network service. SQLite keeps 
 No AGPL/noncommercial source, cloud SDK, telemetry service or commercial persona platform code was imported.
 Upstream release/installation/license checks support selecting Pydantic; they are not a complete supply-chain audit.
 Build dependencies use normal isolated setuptools packaging. Review and refresh pins deliberately, with regression tests.
+
+## Milestone 2 additions
+
+Streamlit remains optional (`.[ui]`); the CLI still uses only Pydantic plus the standard library.
+Its larger dependency footprint is justified by self-service editing and review: 39 UI/runtime packages (including core),
+pinned in `requirements-ui.lock`. Native Graphviz rendering accepts quoted DOT text without another Python graph library.
+No external UI components, model service, image uploads, custom JavaScript or public hosting were added.
+
+The first Streamlit 1.66.0 resolution installed Pillow 12.3.0. `pip-audit` reported 39 advisories in that image-library version.
+Upgraded through normal resolution to Streamlit 1.66.1 and Pillow 13.0.0 (compatible with its upstream dependency constraints);
+`pip check` and a fresh audit then passed. The UI extra explicitly pins the patched Pillow minimum version in this snapshot.
+Pillow is a transitive UI dependency, not a feature added to process customer images.
+[Pillow package and license](https://pypi.org/project/pillow/), [Streamlit package metadata](https://pypi.org/project/streamlit/).
+Installed dependency metadata provides individual licenses; no source was copied or noncommercial/AGPL artifact imported.
+
+Official [form API](https://docs.streamlit.io/develop/api-reference/execution-flow/st.form) and
+[AppTest API](https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest) informed the implementation and tests.
+No browser automation dependency is introduced; tests simulate the app, not browser rendering.

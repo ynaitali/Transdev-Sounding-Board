@@ -45,3 +45,8 @@ class Store:
         with self.connect() as db:
             return [ReviewDecision.model_validate_json(row[0]) for row in db.execute(
                 "SELECT payload FROM reviews WHERE run_id=? ORDER BY sequence", (run_id,))]
+
+    def list_runs(self) -> list[dict]:
+        with self.connect() as db:
+            rows = db.execute("SELECT id, payload FROM runs ORDER BY rowid DESC").fetchall()
+        return [dict(id=row[0], name=AnalysisRun.model_validate_json(row[1]).scenario.name) for row in rows]

@@ -3,10 +3,12 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "transdev-sounding-board"
-version = "0.1.0"
+version = "0.2.0"
 description = "Offline operational stakeholder analysis with explicit uncertainty"
 requires-python = ">=3.12"
 dependencies = ["pydantic==2.14.1"]
+[project.optional-dependencies]
+ui = ["streamlit==1.66.1", "pillow==13.0.0"]
 [project.scripts]
 transdev = "transdev.cli:main"
 [tool.setuptools.packages.find]
