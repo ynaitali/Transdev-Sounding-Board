@@ -98,3 +98,22 @@ The read-only browser check verified concealed metadata, no auto-created grades,
 The larger-model experiment used a matched 4096-token context / 900-token output budget on both local models.
 Its structured arm timed out; the default model was not changed. Exact outcomes and limitations are in `QUALITY_ASSESSMENT.md`.
 No new Python runtime dependencies were introduced; `pip check` reports no broken requirements.
+
+## Local evidence and design increment — 29 October 2026
+
+- Full unittest discovery: **81 passing tests** locally, including nine evidence-domain tests
+  and an AppTest import/search/finding-link workflow. Exact quotations, line offsets, long
+  passage chunks, immutable versions, stale edits, duplicate imports, invalid files, scoped
+  search, organization isolation, conflicts, withdrawals and pinned CLI exports are covered.
+- All five fixture scenarios ran through the CLI with JSON/Markdown exports; no model needed.
+  `pip check` and `git diff --check` pass. No dependency was added; existing lockfiles unchanged.
+- Chromium/Playwright exercised a real UTF-8 Markdown upload and import, source search and
+  a saved context judgment. Sources/import/finding review screens were captured at
+  1440×1000 desktop, 1280×800 laptop and 390×844 mobile; no horizontal overflow detected.
+  Screenshots in ignored `local/design/`. Reviewed typography, provenance, wrapping and
+  mobile navigation; increased scoped provenance contrast and repeated the inspection.
+- `docs/DESIGN.md` and its AGENTS reference now establish ongoing interface review standards.
+  Existing Streamlit architecture and unrelated screens were preserved.
+- These checks establish workflow behavior, not analytical accuracy, accessibility certification
+  or independent expert validation. Search is literal retrieval; a human relationship judgment
+  is not semantic verification. Imported text is not used by model reasoning in this slice.

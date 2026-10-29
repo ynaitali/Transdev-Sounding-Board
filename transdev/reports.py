@@ -1,6 +1,7 @@
 from .models import AnalysisRun, ReviewDecision
+from .evidence import EvidenceBundle
 
-def markdown(run: AnalysisRun, reviews: list[ReviewDecision] | None = None) -> str:
+def markdown(run: AnalysisRun, reviews: list[ReviewDecision] | None = None, evidence: EvidenceBundle | None = None) -> str:
     lines = [f"# {run.scenario.name}", "", run.scenario.description, "", f"Run: {run.id}",
              f"Engine: {run.engine_version} ({run.provider})", ""]
     lines += [f"> {warning}" for warning in run.warnings]
@@ -20,7 +21,7 @@ def markdown(run: AnalysisRun, reviews: list[ReviewDecision] | None = None) -> s
                   f"Reason: {f.explanation}", f"Stakeholders: {', '.join(f.stakeholder_ids) or 'OWNER MISSING'}",
                   f"Assets/processes: {', '.join(f.asset_ids + f.process_ids) or 'unspecified'}",
                   f"Origin: {f.origin}",
-                  "Evidence: none; generation-time review status pending (see review history; acceptance does not verify a claim).", ""]
+                  "Generation-time evidence: none; review status pending at generation. Later source judgments and finding decisions are separate; acceptance does not verify a claim.", ""]
         if f.knowledge_gap:
             lines += [f"Knowledge gap: {f.knowledge_gap}"]
         if f.context_refs:
@@ -39,4 +40,13 @@ def markdown(run: AnalysisRun, reviews: list[ReviewDecision] | None = None) -> s
         for generation in generations:
             lines += [f"- {generation.purpose}: {generation.provider}/{generation.model} ({generation.model_revision}); prompt {generation.prompt_version}; {generation.elapsed_seconds:.2f}s; tokens {generation.input_tokens}/{generation.output_tokens}"]
         lines += ["", "Complete prompts, raw responses and settings are retained in the JSON record. Inference cost is not estimated."]
+    if evidence and evidence.reviews:
+        lines += ["", "## Human source judgments", "", "These are reviewer judgments, not automatic claim verification. Findings remain hypotheses."]
+        for review in evidence.current_reviews():
+            document = next(d for d in evidence.documents if d.id == review.version_id)
+            lines += ["", f"### {review.finding_id}: {review.relation}", ""]
+            # Indented literal blocks keep imported instructions/markup as document data.
+            details = f"Claim: {review.claim}\nReviewer: {review.reviewer}\nReason: {review.rationale}\nSource: {document.title}\nProvenance: {document.provenance}\nDocument date: {document.document_date or 'unknown'}\nReference: {document.reference}\nVersion: {document.revision} · lines {review.line_start}–{review.line_end}\nSHA-256: {document.content_sha256}\nQuotation:\n{review.quotation}"
+            lines += ['    ' + line for line in details.splitlines()]
+        lines += ["", "Complete source versions and judgment history are retained in the JSON export."]
     return "\n".join(lines) + "\n"

@@ -1,34 +1,51 @@
-# Visual direction — operational field notes
+# Product design standards
 
-The workspace should feel like a considered tool for reviewing transport operations: clear typography,
-practical questions, numbered sections and a visible relationship between people and responsibilities.
-The idea brief is the focal point; a quiet route-like guide explains the steps alongside it.
-Consultation results are working notes with actual questions, rather than repetitive dashboard cards.
+Build a precise, restrained enterprise workbench. Take cues from Linear, GitHub and Vercel:
+clear navigation, compact typography, useful density and predictable controls. Design around
+ideas, responsibilities, operational impacts, sources and human decisions. Preserve existing
+workflows; improve the surface involved in each milestone rather than redesign unrelated pages.
 
-## Research and decisions
+## Tokens
 
-- [Transdev Netherlands identity](https://brandguide.transdev.nl/transdev/huisstijl/): primary red `#ff0000`, white,
-  charcoal `#1e1e1e`; secondary burgundy `#920024`, plum `#392150`, blue `#0077a3`, teal `#36a5ac`.
-  Use the primary red for small identity accents. Burgundy provides readable white button text.
-  Plum anchors headings and summary figures. Warm paper `#f7f5f2` is a project neutral, not an official brand color.
-- [Official logo rules](https://brandguide.transdev.nl/files/en-transdev-brandbook-2024-lettertype.pdf):
-  use the supplied asset, preserve its proportions and give it clear space. The SVG is not recolored or redrawn.
-- [Nielsen Norman visual principles](https://media.nngroup.com/media/articles/attachments/Principles_Visual_Design-A4.pdf):
-  relative scale, hierarchy and contrast should make importance clear. A page title, section headings and smaller supporting text organize this app.
-- [Michelin dashboard guidance](https://designsystem.michelin.com/data-visualization/design-guidelines/principles-of-a-dashboard):
-  keep important information prominent and use color and decoration sparingly. Counts describe real findings, not fabricated progress scores.
-- [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope): open-licensed, locally bundled typography with a warmer geometric character.
-  This substitutes for proprietary brand fonts; it is not a claim of official Transdev design approval.
+| Token | Value / use |
+| --- | --- |
+| Typeface | Locally bundled Manrope (OFL), Arial fallback; no external font requests |
+| Type | Body 14–16px, supporting text 12–13px, section 18px, page title 26–28px; line height 1.5–1.65 |
+| Ink / muted | `#1e1e1e` / `#625e62` |
+| Surface / quiet surface / border | White / `#f7f5f2` / `#e0dcd8` |
+| Identity / action | Transdev red `#ff0000` for small identity accents; burgundy `#920024` for white-text actions |
+| Spacing | 4, 8, 12, 16, 24, 32px; consistent alignment before extra decoration |
+| Shape | 4–6px corners; 1px dividers; no decorative shadows |
 
-## Implementation and limits
+## Components and behavior
 
-`presentation.py` owns local assets and small escaped HTML fragments. Native Streamlit forms, labels, focus,
-validation and persistence stay intact. `assets/workbench.css` styles native controls and keyed containers without generated class names.
-Some `data-testid` and BaseWeb selectors are framework details: inspect the browser when upgrading Streamlit.
-JavaScript execution is not enabled in the app. User content passed into custom HTML is escaped.
-Native evidence/assumption labels and safety review behavior remain visible.
+Use native accessible Streamlit controls, visible labels, keyboard focus, explicit action verbs,
+inline validation and persistent inputs after errors. One primary action per task. Prefer lists,
+tables, separators and document text to repeated cards. Use side-by-side context and action on
+wide screens, stacked in reading order on mobile. Show provenance, unknown dates, hypotheses and
+conflicting judgments in words, not color alone. Render imported source text literally; escape
+custom HTML. Empty, loading, disabled, success and error states must explain the next action.
+Never show invented statistics, endorsements or controls that do nothing.
 
-Desktop and mobile checks include the real browser, local font loading, logo visibility, overflow,
-idea-to-consultation flow, safety-question access and organization editing. These do not replace an accessibility audit or user study.
-Screenshots are stored in ignored `local/design/`; they may contain local proposal text and are not committed.
-The app stays on localhost port **8517**.
+## Review gate for every frontend change
+
+Research relevant established interfaces first. Run the real app on localhost **8517**. Exercise
+the affected workflow and inspect screenshots at desktop (1440px), laptop (1280px) and mobile
+(390px). Check overflow, alignment, focus, labels, contrast, wrapping, touch targets and actual
+saved results. Critique unnecessary containers, excessive space and weak hierarchy; fix and
+inspect again. Save screenshots only in ignored `local/design/`. Report what was actually
+verified; browser checks do not constitute an accessibility audit or user study.
+
+Avoid nested cards, oversized radii, purple gradients, glass, glow, decorative charts, generic
+SaaS hero headings, excessive badges/icons, unnecessary motion and fake completeness.
+
+## References and asset provenance
+
+- [Vercel interface guidelines](https://vercel.com/design/guidelines): interaction, hierarchy, focus and responsive behavior.
+- [no-slop-ui](https://github.com/LeoStehlik/no-slop-ui): design critique reference (MIT); no runtime dependency.
+- [Primer data tables](https://primer.style/product/components/data-table/): dense, scan-friendly information patterns.
+- [Transdev identity](https://brandguide.transdev.nl/transdev/huisstijl/) and [logo rules](https://brandguide.transdev.nl/files/en-transdev-brandbook-2024-lettertype.pdf): preserve supplied SVG proportions and clear space. Warm neutral is a project choice. No claim of official design approval.
+- [Manrope source/license](https://github.com/google/fonts/tree/main/ofl/manrope): local font and license in `transdev/assets/`.
+
+`presentation.py` and `assets/workbench.css` own presentation. Scope feature-specific styling to
+keyed containers. Framework selectors require browser inspection when Streamlit is upgraded.

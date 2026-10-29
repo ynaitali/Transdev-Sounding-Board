@@ -1,8 +1,8 @@
 # Transdev Digital Sounding Board
 
 An offline first CLI for exploring operational consequences of innovations. Built by Youssef Naitali.
-**Current:** reviewable scope, optional local-model hypotheses, versioned organizational knowledge and a human quality-assessment desk.
-No real Transdev organizational or personal data, model calls, outcome predictions, or claims of prior deployments.
+**Current:** reviewable scope, optional local-model hypotheses, versioned organizational knowledge a human quality-assessment desk and versioned local evidence review.
+No real Transdev organizational or personal data, outcome predictions or claims of prior deployments. Model use is optional and explicit.
 
 ## Open the local workbench
 
@@ -170,3 +170,23 @@ python -m transdev.evaluation data/scenarios/depot_parts_stock.json \
 
 Each model must be installed explicitly. Resource settings are recorded; they do not change the workbench's default model.
 See [quality assessment validation](docs/QUALITY_ASSESSMENT.md) for the actual larger-model outcome and review limitations.
+
+## Evidence workflow
+
+Open **Evidence library → Import source**. Upload UTF-8 `.txt`/`.md` (256 KB maximum)
+or paste text; record its origin, provenance, author of the import and known document date.
+Link it to responsibilities, assets or processes. The two files in `data/evidence/` are
+explicitly fictional examples with conflicting refill ownership proposals, not Transdev policy.
+
+In a saved analysis, open **Evidence**, select a finding and inspect candidate passages.
+Record a specific claim, exact quotation, supporting/context/contradicting judgment and rationale.
+Search is literal SQLite full-text retrieval, not semantic verification. Findings remain hypotheses;
+acceptance and source links do not establish truth. Repeating a judgment for the same reviewer,
+claim and passage supersedes that reviewer's earlier judgment while preserving history.
+“Withdraw this relationship” records withdrawal without deleting history.
+
+Imports and source updates are versioned in the ignored local database. To revise a source,
+choose “New version of …”; old reviews retain their original text, line locators and hash.
+JSON exports include pinned sources and the full judgment history; readable reports include
+current judgments. Imported content is displayed literally and never passed to a model in this slice.
+See [design standards](docs/DESIGN.md) for future UI work.

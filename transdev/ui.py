@@ -12,6 +12,8 @@ from .models import Organization, Scenario, ReviewDecision
 from .registry import Registry, Revision, changes, coverage, edit_entity
 from .reports import markdown
 from .store import Store
+from .evidence import EvidenceStore
+from .evidence_ui import library as evidence_library, finding_evidence
 from .guided_ui import guided_review
 from .assessment_ui import main as assessment_desk
 from .presentation import apply_style, brand, page_header, section_heading, field_guide, consultation_note, sidebar_context
@@ -206,6 +208,7 @@ def edit_registry(registry: Registry, base: Revision):
 
 def show_run(store: Store, run):
     org = run.organization
+    evidence = EvidenceStore(store).bundle(run.id)
     st.subheader(run.scenario.name)
     st.caption(f'Saved analysis {run.id[:12]} · {run.engine_version} · knowledge captured at analysis time')
     st.write(run.scenario.description)
@@ -224,8 +227,10 @@ def show_run(store: Store, run):
         st.warning('Owner missing: ' + ', '.join(label(org.responsibilities, rid) for rid in run.uncovered_responsibilities))
     if not run.selections:
         st.warning('No stakeholders matched. Review the scope and organization before drawing conclusions.')
-    st.caption('All consequences below are hypotheses without supporting evidence. Additional stakeholders may be missing from the supplied registry and scope.')
-    consultation_tab, finding_tab, handoff_tab = st.tabs(['Who to consult', 'Questions & review', 'Operational handoffs'])
+    st.caption('All consequences below remain hypotheses. Source judgments are recorded separately in Evidence. Additional stakeholders may be missing from the supplied registry and scope.')
+    consultation_tab, finding_tab, handoff_tab, evidence_tab = st.tabs(['Who to consult', 'Questions & review', 'Operational handoffs', 'Evidence'], key='run-tabs-' + run.id, on_change='rerun')
+    with evidence_tab:
+        finding_evidence(store, run, display_error)
     with consultation_tab:
         for number, selection in enumerate(run.selections, 1):
             persona = next(p for p in org.personas if p.id == selection.persona_id)
@@ -251,7 +256,7 @@ def show_run(store: Store, run):
             title = f'{finding.category.upper()} · {label(org.responsibilities, finding.responsibility_id)} · {latest}'
             with st.expander(title, expanded=finding.category == 'safety'):
                 st.write(finding.consequence)
-                st.caption('HYPOTHESIS · no supporting evidence attached')
+                st.caption('HYPOTHESIS · see Evidence for human source judgments' if evidence.current_reviews(finding.id) else 'HYPOTHESIS · no supporting evidence attached')
                 st.caption('Source: local model reasoning' if finding.origin == 'model' else 'Source: responsibility rule')
                 if finding.knowledge_gap:
                     st.warning('Organizational knowledge missing: ' + finding.knowledge_gap)
@@ -293,8 +298,8 @@ def show_run(store: Store, run):
                 st.write(f'{generation.purpose}: {generation.model} · {generation.elapsed_seconds:.1f}s')
                 st.caption(f'Model revision: {generation.model_revision}')
     first, second = st.columns(2)
-    first.download_button('Download readable report', markdown(run, reviews), file_name=f'{run.id[:12]}.md', mime='text/markdown')
-    second.download_button('Download complete record', json.dumps(dict(analysis=run.model_dump(), reviews=[r.model_dump() for r in reviews]), indent=2),
+    first.download_button('Download readable report', markdown(run, reviews, evidence), file_name=f'{run.id[:12]}.md', mime='text/markdown')
+    second.download_button('Download complete record', json.dumps(dict(analysis=run.model_dump(), reviews=[r.model_dump() for r in reviews], evidence=evidence.model_dump()), indent=2),
                            file_name=f'{run.id[:12]}.json', mime='application/json')
 
 
@@ -411,9 +416,9 @@ def main():
         base = Revision.model_validate(st.session_state['registry_base'])
         with st.sidebar:
             brand()
-            page = st.radio('Workspace', ['Explore an idea', 'Organization', 'Saved reviews', 'Change history', 'Assess quality'],
+            page = st.radio('Workspace', ['Explore an idea', 'Organization', 'Saved reviews', 'Evidence library', 'Change history', 'Assess quality'],
                 format_func=lambda value: {'Explore an idea': 'Idea workspace', 'Organization': 'People & responsibilities',
-                    'Saved reviews': 'Saved reviews', 'Change history': 'Knowledge history', 'Assess quality': 'Assess quality'}[value], label_visibility='collapsed')
+                    'Saved reviews': 'Saved reviews', 'Evidence library': 'Evidence library', 'Change history': 'Knowledge history', 'Assess quality': 'Assess quality'}[value], label_visibility='collapsed')
             sidebar_context(base.revision)
             if st.button('Refresh knowledge'):
                 st.session_state['registry_base'] = registry.load().model_dump()
@@ -423,6 +428,8 @@ def main():
             st.success(st.session_state.pop('notice'))
         if page == 'Assess quality':
             assessment_desk(store, display_error)
+        elif page == 'Evidence library':
+            evidence_library(store, base.organization, display_error)
         elif page == 'Organization':
             edit_registry(registry, base)
         elif page == 'Change history':

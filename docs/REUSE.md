@@ -85,3 +85,18 @@ exempts only these two files from whitespace warnings. Project source and CSS re
   and [NIST's sequestered evaluation rationale](https://pages.nist.gov/ai-technology-evaluation/) informed separation of
   reference criteria, generation and user assessment. No NIST code, certification or formal compliance claim is involved.
 - A source link, self-declared independent reviewer or completed form does not establish external validation.
+
+## Evidence / design increment (29 October 2026)
+
+- SQLite FTS5 (bundled SQLite 3.45.1 locally, public domain): selected for small local corpora;
+  [official FTS5 documentation](https://www.sqlite.org/fts5.html). Available in local Python;
+  no external service, embeddings, network calls or new package. CI exercises the same schema.
+- Native Streamlit 1.66.1 controls retained, including file upload; application validates UTF-8,
+  extensions and byte limits independently. No PDF parser introduced.
+- [Vercel guidelines](https://vercel.com/design/guidelines),
+  [no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) (MIT reference, no code imported),
+  and [Primer data-table patterns](https://primer.style/product/components/data-table/)
+  inform hierarchy and accessible interactions. React component packages rejected for this slice:
+  the existing Python UI already provides working forms and tests. See DESIGN.md.
+- Vector databases / RAG frameworks deferred: literal search plus explicit human source judgment
+  is inspectable and sufficient to test this workflow. Automated citation entailment is not claimed.

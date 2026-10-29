@@ -89,3 +89,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   [data-baseweb="tab-list"] { gap: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+
+/* Source review is a compact document workbench, scoped to this milestone. */
+.st-key-evidence-workspace h1 { font-size: 1.75rem !important; letter-spacing: -.035em; }
+.st-key-evidence-workspace h3, .st-key-finding-evidence h3 { font-size: 1.1rem !important; }
+.st-key-evidence-workspace [data-testid="stForm"],
+.st-key-finding-evidence [data-testid="stForm"] { padding: 0; border: 0; }
+.st-key-evidence-workspace [data-testid="stText"],
+.st-key-finding-evidence [data-testid="stText"] { white-space: pre-wrap; overflow-wrap: anywhere; font-family: Manrope, Arial, sans-serif; font-size: .875rem; line-height: 1.65; }
+@media (max-width: 640px) {
+  .st-key-evidence-workspace input, .st-key-evidence-workspace textarea,
+  .st-key-finding-evidence input, .st-key-finding-evidence textarea { font-size: 16px !important; }
+}
+.st-key-evidence-workspace [data-testid="stCaptionContainer"] p,
+.st-key-finding-evidence [data-testid="stCaptionContainer"] p { color: var(--td-muted); }
+.st-key-evidence-workspace [data-testid="stCaptionContainer"],
+.st-key-finding-evidence [data-testid="stCaptionContainer"] { opacity: 1; }

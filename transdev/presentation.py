@@ -8,13 +8,13 @@ import streamlit as st
 ASSETS = Path(__file__).resolve().parent / 'assets'
 
 @lru_cache(maxsize=1)
-def stylesheet() -> str:
+def stylesheet(asset_revision: int = 0) -> str:
     font = b64encode((ASSETS / 'Manrope.ttf').read_bytes()).decode('ascii')
     return '<style>@font-face{font-family:Manrope;src:url(data:font/ttf;base64,' + font + ") format('truetype');font-weight:200 800;font-display:swap;}\n" + (ASSETS / 'workbench.css').read_text() + '</style>'
 
 
 def apply_style():
-    st.html(stylesheet())
+    st.html(stylesheet((ASSETS / 'workbench.css').stat().st_mtime_ns))
 
 
 def brand():

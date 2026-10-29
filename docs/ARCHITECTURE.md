@@ -91,3 +91,19 @@ the local administrator and preparation interface can access source files. Indep
 
 The evaluation CLI now records model/context/output/time limits and can bound CPU-memory experiments explicitly.
 Changing those experiment flags does not change the workbench's default model or silently modify source comparisons.
+
+## Local evidence boundary
+
+`evidence.py` stores immutable source versions, normalized text, organization snapshots,
+responsibility/asset/process links and exact-offset passages. SQLite FTS5 retrieves only
+current source versions in the requested organization. Search terms are tokenized and
+parameterized as literal terms, with optional organizational filters. Retrieval is not support.
+
+Append-only `EvidenceReview` records a specific claim, exact quotation, relation, rationale,
+reviewer and timestamp against a saved finding. Review exports pin old source versions and
+line citations. Latest judgments are grouped by finding/passage/reviewer/claim; disagreements
+between reviewers remain. Withdrawals are explicit events. Neither these judgments nor finding
+acceptance changes the original hypothesis status. No semantic entailment check is implemented.
+Imported references are never fetched, and source text never enters a model or tool call in
+this slice. Importers must choose provenance; unknown publication dates remain unknown.
+`evidence_ui.py` uses native controls and literal text rendering. No runtime dependency added.
