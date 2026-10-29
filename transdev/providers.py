@@ -48,14 +48,18 @@ class _NoRedirect(request.HTTPRedirectHandler):
 
 class OllamaProvider:
     """Bounded local JSON API client. Imported content cannot configure tools or endpoints."""
-    def __init__(self, model: str, endpoint: str = 'http://127.0.0.1:11434', timeout: float = 180):
+    def __init__(self, model: str, endpoint: str = 'http://127.0.0.1:11434', timeout: float = 180,
+                 context_tokens: int = 8192, max_output_tokens: int | None = None):
         parsed = urlsplit(endpoint)
         if (parsed.scheme != 'http' or parsed.hostname not in {'127.0.0.1', 'localhost', '::1'}
                 or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in {'', '/'}):
             raise ProviderError('Only a plain localhost Ollama endpoint is supported')
         if not model.strip() or 'cloud' in model.lower() or timeout <= 0:
             raise ProviderError('Choose a locally installed model and a positive timeout')
+        if context_tokens < 1024 or (max_output_tokens is not None and not 0 < max_output_tokens < context_tokens):
+            raise ProviderError('Context must be at least 1024 tokens; the output cap must fit within it')
         self.model, self.endpoint, self.timeout = model, endpoint.rstrip('/'), timeout
+        self.context_tokens, self.max_output_tokens = context_tokens, max_output_tokens
         self.opener = request.build_opener(request.ProxyHandler({}), _NoRedirect())
 
     def _json(self, path: str, payload: dict | None = None) -> dict:
@@ -85,7 +89,8 @@ class OllamaProvider:
         details = self._json('/api/show', {'model': self.model})
         if details.get('remote_host') or details.get('remote_model'):
             raise ProviderError('Cloud-backed models are disabled in this local adapter')
-        options = dict(temperature=0, seed=42, num_ctx=8192, num_predict=prompt.max_tokens)
+        output_limit = min(prompt.max_tokens, self.max_output_tokens) if self.max_output_tokens is not None else prompt.max_tokens
+        options = dict(temperature=0, seed=42, num_ctx=self.context_tokens, num_predict=output_limit)
         settings = dict(**options, think=False, keep_alive='30s')
         user_content = json.dumps(dict(untrusted_input=prompt.context, required_output_schema=prompt.schema), ensure_ascii=False)
         if len(user_content.encode()) > 30_000:

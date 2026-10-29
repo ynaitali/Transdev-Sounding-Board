@@ -73,3 +73,15 @@ exempts only these two files from whitespace warnings. Project source and CSS re
 - No model weights are committed or bundled with the app. Installations and inference are explicit local actions.
 - No new Python runtime dependencies or cloud SDKs were introduced; core/UI lock files are unchanged.
 - Deferred Bedrock/boto3: no credentials, enabled models or AWS configuration were found; no AWS calls attempted.
+
+## Quality assessment — 2026-10-29
+
+- Reused Pydantic, SQLite and native Streamlit forms/data editing; no additional runtime dependency or LLM judge framework.
+  Criteria validation and append-only assessment storage are small project-specific business logic.
+- Tested local [qwen3:1.7b](https://ollama.com/library/qwen3:1.7b), approximately 1.4 GB, Q4_K_M, Apache-2.0.
+  [Upstream card/license](https://huggingface.co/Qwen/Qwen3-1.7B). The default is unchanged after its structured call timed out.
+  Context/output controls follow [Ollama context guidance](https://docs.ollama.com/context-length); using a larger context increases memory needs.
+- [NIST ARIA evaluation planning](https://www.nist.gov/publications/aria-evaluation-planning-manual-elements-aria-style-ai-evaluations)
+  and [NIST's sequestered evaluation rationale](https://pages.nist.gov/ai-technology-evaluation/) informed separation of
+  reference criteria, generation and user assessment. No NIST code, certification or formal compliance claim is involved.
+- A source link, self-declared independent reviewer or completed form does not establish external validation.

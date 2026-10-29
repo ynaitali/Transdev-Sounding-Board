@@ -1,7 +1,7 @@
 # Transdev Digital Sounding Board
 
 An offline first CLI for exploring operational consequences of innovations. Built by Youssef Naitali.
-**Milestone 3:** reviewable scope proposals, optional local-model hypotheses, versioned organizational knowledge, consultation maps and persistent human review.
+**Current:** reviewable scope, optional local-model hypotheses, versioned organizational knowledge and a human quality-assessment desk.
 No real Transdev organizational or personal data, model calls, outcome predictions, or claims of prior deployments.
 
 ## Open the local workbench
@@ -22,6 +22,7 @@ Keep it on your workstation: there is no multi-user authentication or production
 - **Organization:** create or edit stakeholder remits, priorities, constraints, responsibilities, departments, assets and handoffs through forms.
 - **Saved reviews:** return to findings, accept/dismiss/comment, and download Markdown or complete JSON records. Safety hypotheses remain visible after dismissal.
 - **Change history:** inspect who changed what and why, download a knowledge snapshot, or preview how a revision changes consultation for a saved idea.
+- **Assess quality:** freeze comparison results and checklists, judge outputs with model/method labels concealed, save draft or complete assessments, and inspect misses, repetition and disagreements.
 
 The first visit seeds an illustrative registry once. Edits are saved as new SQLite revisions and never overwrite previous analyses.
 Your name and a reason are required for knowledge changes. If another session saves first, refresh knowledge and reapply your edit.
@@ -139,3 +140,33 @@ python -m transdev.evaluation data/scenarios/fragrance_dispenser.json \
 Results and raw audit data go to a new ignored `local/evaluations/` directory.
 The harness records failures, runtime and tokens; quality/coverage ratings require human review and remain unset.
 Checklists are never supplied to generation. Finding counts and valid JSON do not establish analytical accuracy.
+
+## Assess analytical quality
+
+Open **Assess quality** in the sidebar. The assessment desk never calls a model or sends checklists back to generation.
+
+1. In **Prepare review**, select completed comparison files, edit the important-issue checklist and mark any critical issues.
+   Record the checklist basis and preparer. Leave it **provisional** unless someone has actually reviewed the reference set.
+2. Freeze the packet. Outputs, checklist and source records are snapshotted together; later file edits cannot change an existing review.
+3. In **Score outputs**, identify which findings cover each issue, then judge relevance, claim framing and contribution.
+   Covered/partial issues require finding references. Complete assessments require explanations; drafts can remain unfinished.
+4. In **Results & history**, inspect counts, critical unresolved issues and reviewer disagreements. Draft scores remain unset.
+   Failed generation is shown separately, not silently graded as zero quality. There is no automatic winner or accuracy percentage.
+5. Download a concealed-label review with criteria and rationales. Reveal model/method identities explicitly when ready;
+   the reveal is logged and later reviews are marked unblinded. A full source audit is downloadable after revealing.
+
+Reviewer names, checklist review and independence are self-declared; there is no identity verification.
+Method names are hidden during scoring, but content/length may still reveal methodology. Preparing a packet already exposes its sources.
+These controls assist evaluation; they do not create independent validation or turn the development cases into a held-out benchmark.
+
+For a memory-bounded local model comparison, apply the **same** context/output settings to each candidate:
+
+```bash
+python -m transdev.evaluation data/scenarios/depot_parts_stock.json \
+  --model qwen3:0.6b --context-tokens 4096 --max-output-tokens 900 --timeout 180
+python -m transdev.evaluation data/scenarios/depot_parts_stock.json \
+  --model qwen3:1.7b --context-tokens 4096 --max-output-tokens 900 --timeout 180
+```
+
+Each model must be installed explicitly. Resource settings are recorded; they do not change the workbench's default model.
+See [quality assessment validation](docs/QUALITY_ASSESSMENT.md) for the actual larger-model outcome and review limitations.

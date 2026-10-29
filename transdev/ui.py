@@ -13,6 +13,7 @@ from .registry import Registry, Revision, changes, coverage, edit_entity
 from .reports import markdown
 from .store import Store
 from .guided_ui import guided_review
+from .assessment_ui import main as assessment_desk
 from .presentation import apply_style, brand, page_header, section_heading, field_guide, consultation_note, sidebar_context
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -410,9 +411,9 @@ def main():
         base = Revision.model_validate(st.session_state['registry_base'])
         with st.sidebar:
             brand()
-            page = st.radio('Workspace', ['Explore an idea', 'Organization', 'Saved reviews', 'Change history'],
+            page = st.radio('Workspace', ['Explore an idea', 'Organization', 'Saved reviews', 'Change history', 'Assess quality'],
                 format_func=lambda value: {'Explore an idea': 'Idea workspace', 'Organization': 'People & responsibilities',
-                    'Saved reviews': 'Saved reviews', 'Change history': 'Knowledge history'}[value], label_visibility='collapsed')
+                    'Saved reviews': 'Saved reviews', 'Change history': 'Knowledge history', 'Assess quality': 'Assess quality'}[value], label_visibility='collapsed')
             sidebar_context(base.revision)
             if st.button('Refresh knowledge'):
                 st.session_state['registry_base'] = registry.load().model_dump()
@@ -420,7 +421,9 @@ def main():
             st.caption('Developed by Youssef Naitali · Challenge prototype')
         if 'notice' in st.session_state:
             st.success(st.session_state.pop('notice'))
-        if page == 'Organization':
+        if page == 'Assess quality':
+            assessment_desk(store, display_error)
+        elif page == 'Organization':
             edit_registry(registry, base)
         elif page == 'Change history':
             change_history(registry, store)

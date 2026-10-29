@@ -15,3 +15,8 @@ No staffing assumptions: Youssef is the sole developer. No public deployment or 
 Product direction: prioritize useful discoveries, visible evidence boundaries and few-step workflows. Measure analytical quality and usability; do not treat an attractive interface as validation.
 
 Next accuracy task: obtain independently reviewed operational cases and assess a stronger model against the preserved baselines; prioritize actionable, non-redundant questions over schema acceptance or finding counts. Evidence ingestion follows with authorized sources.
+
+Quality-assessment increment: concealed-label review packets, editable frozen checklists, issue/finding judgments,
+review drafts and history, explicit identity reveal, separate failure counts and critical unresolved issues are implemented.
+This enables human scoring; independent case material and real quality ratings remain pending.
+The larger local candidate is tested separately and is not promoted automatically.

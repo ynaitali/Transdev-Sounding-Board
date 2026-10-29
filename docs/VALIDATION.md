@@ -90,3 +90,11 @@ No representative user study or competition outcome is claimed.
 - Final real-browser check on port 8517: proposed an illustrative hardware/power idea, removed the suggested power topic and broad bus asset through native controls,
   confirmed the corrected scope, and verified two resulting consultation notes and complete-record download. No page JavaScript errors; no mobile horizontal overflow.
   Initial browser automation used outdated widget selectors; the successful check used the native accessible removal buttons.
+
+## Quality-assessment increment — 2026-10-29
+
+71 tests pass, including 17 assessment-domain checks, two assessment UI workflows and an additional provider resource-bound check.
+The read-only browser check verified concealed metadata, no auto-created grades, failure visibility, export availability and mobile layout.
+The larger-model experiment used a matched 4096-token context / 900-token output budget on both local models.
+Its structured arm timed out; the default model was not changed. Exact outcomes and limitations are in `QUALITY_ASSESSMENT.md`.
+No new Python runtime dependencies were introduced; `pip check` reports no broken requirements.

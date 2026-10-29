@@ -72,3 +72,22 @@ CLI commands `scope` and `analyze-scope` use the same service. Generation data a
 `evaluation.py` compares generic/persona/structured methods with fixed scenario/model/settings; no answer key is imported.
 It preserves failures and partial results, leaving human quality ratings unset. Richer context and rule output in the structured arm
 are disclosed, so a future comparison is not misrepresented as isolating prompt wording alone.
+
+## Human quality assessment
+
+`comparison.json → immutable ReviewPacket + CaseRubric snapshots → Candidate (identity omitted) → Assessment → counts/history/export`
+
+`assessment.py` validates criteria, coverage references, finding judgments and complete/draft states, with separate
+SQLite packet/assessment/unblinding tables. The assessment desk never contributes criteria to provider requests.
+`assessment_ui.py` provides checklist editing, packet preparation, concealed-label scoring, draft resumption,
+critical unresolved issues, disagreement and audit exports. It uses native form controls; no model judge is called.
+
+Reports expose count-based reviewer judgments only for complete assessments. Failed generation is tracked separately.
+Exact repeated consequence wording is an automatic diagnostic, never an inferred semantic grade.
+The latest review per reviewer/output is used for summaries; prior versions remain inspectable.
+Identity reveal and assessment saving are serialized by SQLite so callers cannot falsely mark a post-reveal review as blinded.
+Public candidate/export models omit source identity metadata until explicit reveal. This is not an access-control boundary:
+the local administrator and preparation interface can access source files. Independence declarations remain unverified.
+
+The evaluation CLI now records model/context/output/time limits and can bound CPU-memory experiments explicitly.
+Changing those experiment flags does not change the workbench's default model or silently modify source comparisons.

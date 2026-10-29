@@ -41,6 +41,10 @@ def compare(scenarios: list[Scenario], organization: Organization, provider: Mod
         fairness='Same scenario, provider, temperature, seed and generation output budget. Structured analysis receives richer organizational context and adds deterministic questions; output schemas differ.',
         human_rating_fields=['important_issue_coverage','irrelevant_or_unsupported_findings','missed_stakeholders',
             'dependencies_found','attribution_correctness','unknown_handling'], cases=[])
+    if isinstance(provider, OllamaProvider):
+        result['conditions'] = dict(model=provider.model, context_tokens=provider.context_tokens,
+            max_output_tokens=provider.max_output_tokens, timeout_seconds=provider.timeout,
+            temperature=0, seed=42, thinking=False)
     def save():
         (output/'comparison.json').write_text(json.dumps(result,indent=2)+'\n')
     for scenario in scenarios:
@@ -95,13 +99,16 @@ def main(argv=None):
     parser.add_argument('--organization',default='data/personas/roles.json')
     parser.add_argument('--model',default='qwen3:0.6b')
     parser.add_argument('--out',default=None)
+    parser.add_argument('--context-tokens',type=int,default=8192)
+    parser.add_argument('--max-output-tokens',type=int,default=None)
+    parser.add_argument('--timeout',type=float,default=180)
     args=parser.parse_args(argv)
     output=Path(args.out or f'local/evaluations/{datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")}')
     if (output/'comparison.json').exists():
         parser.error('Output already contains a comparison; choose a new directory to preserve earlier runs')
     organization=Organization.model_validate_json(Path(args.organization).read_text())
     scenarios=[Scenario.model_validate_json(Path(path).read_text()) for path in args.scenarios]
-    compare(scenarios,organization,OllamaProvider(args.model),output)
+    compare(scenarios,organization,OllamaProvider(args.model,timeout=args.timeout,context_tokens=args.context_tokens,max_output_tokens=args.max_output_tokens),output)
     print(f'Comparison saved to {output}')
 
 if __name__=='__main__':
