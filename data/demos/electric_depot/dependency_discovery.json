@@ -1,0 +1,23 @@
+{
+  "scenario": {
+    "id": "fictional_charging_location_discovery",
+    "name": "DEMO ONLY — Change the charging location",
+    "description": "Fictional proposal: charge four demo buses at an offsite location overnight while retaining the morning dispatch plan. Connection capacity, charging availability and travel time between the charging site and depot are unknown. Identify the operational consultations and information required before treating the plan as feasible.",
+    "impact_tags": ["grid_connection", "safety"],
+    "assumptions": [
+      "This is a fictional demonstration, not an actual Transdev proposal or outcome. All added positions are unconfirmed placeholders.",
+      "The scope is deliberately narrow: power connection and safety. Any additional consultations must be traced to supplied registry handoffs, not claimed as independently discovered facts.",
+      "The dependency links are developer-authored hypotheses for this example and require review. No extra driver time, staff count, adequate power, approved site or successful operation is established.",
+      "Source documents are inspected after analysis; they are not generation evidence. This exercise is not independent analytical validation."
+    ]
+  },
+  "dependencies": [
+    {"id": "demo-grid-charging", "from_responsibility": "proposed_grid_connection", "to_responsibility": "proposed_charging_infrastructure", "explanation": "Provisional demo handoff: if connection capacity or timing changes, revisit where and when charging equipment can be commissioned and used."},
+    {"id": "demo-charging-planning", "from_responsibility": "proposed_charging_infrastructure", "to_responsibility": "planning", "explanation": "Provisional demo handoff: compare charging windows and travel to the charging site with morning vehicle dispatch; movement times have not been supplied."},
+    {"id": "demo-planning-workforce", "from_responsibility": "planning", "to_responsibility": "proposed_workforce", "explanation": "Provisional demo handoff: if charging-related vehicle movements change the duties, review staffing, onboarding and communication before assuming the morning plan is feasible."}
+  ],
+  "review_correction": {
+    "remove_dependency_id": "demo-planning-workforce",
+    "reason": "Fictional user correction for demonstration: remove this unconfirmed staffing handoff to inspect its effect. This is not evidence that staffing is irrelevant; staffing implications remain a manual review question."
+  }
+}

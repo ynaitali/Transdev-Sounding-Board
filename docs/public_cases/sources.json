@@ -1,0 +1,50 @@
+{
+  "status": "Public references inspected during development; not independently verified ground truth",
+  "sources": [
+    {
+      "id": "zhn",
+      "title": "Evaluation of Zuid-Holland Noord concession implementation",
+      "url": "https://www.zuid-holland.nl/publish/besluitenattachments/evaluatie-implementatie-en-start-ov-concessie-zuid-holland-noord/rapportage-evaluatie-ov-concessie-zuid-holland-noord.pdf",
+      "document_date": "2026-03-23",
+      "pdf": "zhn-evaluation.pdf",
+      "role": "retrospective_reference",
+      "note": "Qbuzz case, commissioned by the province from TwynstraGudde. Not Transdev outcomes. Reviewed during preparation, therefore development use only. Page 31 says December 2025, whereas the introduction says December 2024; preserve this inconsistency."
+    },
+    {
+      "id": "nipv",
+      "title": "NIPV Incidentmanagement zero-emissiebussen",
+      "url": "https://nipv.nl/documenten/incidentmanagement-zero-emissiebussen/",
+      "document_date": "2024-07-23",
+      "pdf": "nipv-incidentmanagement.pdf",
+      "role": "general_reference",
+      "note": "General incident-management guidance, not proof of implementation in ZHN or Transdev. Report permits attributed excerpts."
+    },
+    {
+      "id": "pianoo",
+      "title": "PIANOo overview: transfer arrangements for zero-emission bus systems",
+      "url": "https://www.pianoo.nl/nl/handreiking-overnameregeling-zero-emissiebussysteem",
+      "document_date": null,
+      "role": "general_reference",
+      "note": "Overview page only; full CROW guidance not downloaded. December 2024 refers to the update, not a verified page publication date.",
+      "summary": "Developer paraphrase of the PIANOo overview: transfer arrangements address vehicles and charging infrastructure across concession changes. The third update highlights battery maintenance or replacement, grid connections and contracted capacity. Applicability and actual contractual responsibilities require case-specific review."
+    },
+    {
+      "id": "vra",
+      "title": "Vervoerregio Amsterdam: 27 electric buses for Amstelland-Meerlanden",
+      "url": "https://vervoerregio.nl/artikel/20260604-27-nieuwe-elektrische-bussen-voor-concessie-amstella",
+      "document_date": "2026-06-08",
+      "role": "separate_project_context",
+      "note": "Page displays 8 June despite 4 June in URL. Separate Connexxion announcement; not evidence of Qbuzz implementation or completed outcomes.",
+      "summary": "Developer paraphrase of the Vervoerregio announcement: Connexxion is assigned ordering, implementation and commissioning of buses and charging infrastructure. The announced requirements include safety, accessibility, comfort, sustainability and readiness for future charging technology. Entry into service is expected around February 2027, not reported as completed."
+    },
+    {
+      "id": "ndov",
+      "title": "NDOV public data service description",
+      "url": "https://www2.ndovloket.nl/",
+      "document_date": null,
+      "role": "data_catalog_only",
+      "note": "Catalog context only. No live feed, passenger records or bulk timetable downloaded; no operational outcome inference.",
+      "summary": "Developer paraphrase of the NDOV service page: OpenGeo distributes timetable and current public-transport information, including Connexxion data. The page describes transport information as CC0. Such feeds do not supply internal responsibility ownership or explain innovation outcomes. Dataset-specific access and applicable terms need checking before future integration."
+    }
+  ]
+}

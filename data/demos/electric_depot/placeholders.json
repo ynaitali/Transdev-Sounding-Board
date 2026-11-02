@@ -1,0 +1,9 @@
+{
+  "department": {"id": "demo_placeholder_positions", "name": "DEMO ONLY — unconfirmed positions"},
+  "positions": [
+    {"id": "demo_charging_position", "name": "[Placeholder] Charging infrastructure coordinator", "department_id": "demo_placeholder_positions", "responsibility_ids": ["proposed_charging_infrastructure"], "remit": "DEMO ONLY: a proposed position for discussing charger readiness. Actual owner and organisational placement are unconfirmed.", "constraints": ["Placeholder, not an actual employee or confirmed Transdev position."]},
+    {"id": "demo_grid_position", "name": "[Placeholder] Power supply coordinator", "department_id": "demo_placeholder_positions", "responsibility_ids": ["proposed_grid_connection"], "remit": "DEMO ONLY: a proposed position for discussing power capacity and connection timing. Actual owner and organisational placement are unconfirmed.", "constraints": ["Placeholder, not an actual employee or confirmed Transdev position."]},
+    {"id": "demo_permits_position", "name": "[Placeholder] Depot permits coordinator", "department_id": "demo_placeholder_positions", "responsibility_ids": ["proposed_permits"], "remit": "DEMO ONLY: a proposed position for discussing site approvals and their timing. Actual owner and organisational placement are unconfirmed.", "constraints": ["Placeholder, not an actual employee or confirmed Transdev position."]},
+    {"id": "demo_workforce_position", "name": "[Placeholder] Workforce planning coordinator", "department_id": "demo_placeholder_positions", "responsibility_ids": ["proposed_workforce"], "remit": "DEMO ONLY: a proposed position for discussing staffing, duties and onboarding. Actual owner and organisational placement are unconfirmed.", "constraints": ["Placeholder, not an actual employee or confirmed Transdev position."]}
+  ]
+}

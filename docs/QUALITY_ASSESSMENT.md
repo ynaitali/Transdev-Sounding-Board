@@ -84,3 +84,102 @@ It can be scored in the workbench; criteria or content must not be mistaken for 
   validation, define the reference set before generation and retain cases not used for debugging or prompt development.
 - Context/output bounds are explicit and recorded; they do not guarantee model quality or sufficient context for arbitrary
   larger registries. No cloud credentials, public hosting, automatic model switching or external messaging were introduced.
+
+## Evidence-workflow review preparation — 30 October 2026
+
+Independent operational case material and judgments remain unavailable. The existing spare-parts
+packet remains unscored: six outputs, one failure, five outputs awaiting review. No model comparison
+was rerun and no quality advantage is claimed.
+
+A separate offline preparation command now freezes a saved analysis and the evidence needed to
+inspect its workflow. It complements the comparison assessment desk; it does not create a second
+scoring system or fill in existing assessments.
+
+```bash
+.venv/bin/python -m transdev.evidence_evaluation RUN_ID \
+  --db local/analyses.sqlite3 --prepared-by 'Youssef Naitali' \
+  --query 'consumable refill' --query 'electrical mounting' \
+  --out local/evidence-evaluations/case-before-review.json
+```
+
+Choose probes deliberately and record their limitations. The Python API accepts `SearchProbe`
+objects with optional responsibility/asset/process bindings and a result limit of 1–40; CLI probes
+use unfiltered searches with a limit of 12. Scope references are checked against the saved run.
+A probe with no matches is retained. No new model request, URL fetch or source import is triggered.
+
+The exporter reads a consistent SQLite backup without changing the live database. The packet pins:
+
+- The complete analysis, scope/generation provenance when present, and finding review decisions.
+- All current sources for the run's organization, including passages not returned by search.
+- Each selected query/filter/limit and ordered matches, with source versions, hashes and offsets.
+- All evidence review events, including disagreements and withdrawals, with original cited versions.
+
+A SHA-256 digest covers the frozen `snapshot` object using `transdev.evidence.digest`. This detects
+accidental snapshot changes when recomputed; it is not a signature or authenticated provenance.
+The output file is created exclusively; an existing packet is never overwritten. Keep this original
+and save reviewer work as a separate copy. Source contents and model provenance can be confidential;
+use ignored local outputs and supply only authorized material.
+
+The worksheet starts **not_started**, with reviewer and judgments unset. It is a manual review aid,
+not a validated assessment import format. No counts, percentages or independent-validation status
+are inferred from it. For each review:
+
+1. Record reviewer role, involvement in development and the actual reference basis. Self-declared
+   independence is not authenticated. Developer review of fictional sources remains developmental.
+2. For each search, inspect relevance of returned passages and identify missed passages from the
+   pinned current corpus, using passage IDs and a rationale. The corpus itself may be incomplete;
+   do not interpret these selected probes as an unbiased recall benchmark.
+3. For each finding, populate `claim_reviews` with specific claim text, passage ID, exact quotation,
+   support/contradiction/context/not-relevant relationship and rationale. Distinguish absent evidence
+   from a contradiction. Literal quotation agreement alone does not establish semantic support.
+4. Record unresolved conflicts, missing responsibilities and the usefulness of proposed validation
+   actions. Use an explicit empty list only after judging that there are none; leave unfinished fields
+   null. Keep plausible safety concerns visible even when source support is absent.
+5. Keep the snapshot unchanged. These manual notes do not modify live evidence judgments or promote
+   hypotheses to verified findings. Use the existing evidence workflow for explicit operational reviews.
+
+This preparation occurs after analysis and never supplies assessment criteria to generation.
+For a future held-out evaluation, independently establish and freeze case/reference material before
+running models; this exporter does not establish that temporal separation or authenticate reviewers.
+
+## Public-source development case — 30 October 2026
+
+The public ZHN electric-depot development case is now prepared using the unchanged illustrative
+registry, with two original PDF extractions and three explicitly labeled source paraphrases.
+The reference corpus is attached only after offline analysis. A provisional source-located checklist
+and existing concealed-label assessment packet are frozen separately, with zero completed reviews.
+See [public case protocol](public_cases/README.md) and [source catalog](public_cases/sources.json).
+No model experiment, independent reviewer judgment or analytical quality score was introduced.
+
+## First public-case developer correction — 30 October 2026
+
+Inspection of the offline output found a specific scope mismatch: a dependency to depot cleaning
+caused the full consumables/replenishment question to appear without consumables scope. Rules-0.2.0
+now generates handoff-specific questions for indirectly selected non-safety responsibilities.
+Direct matches and precautionary safety hypotheses retain their configured questions. Converging
+handoffs retain all inbound explanations. The original public case stays frozen; a separate new
+packet captures the revision. No human quality ratings or evidence judgments were auto-created.
+Whether the underlying dependency applies still requires review. See the public-case protocol.
+
+## Provisional responsibility comparison — 30 October 2026
+
+The public-case preparation command can explicitly compare the unchanged baseline registry against
+an ownerless candidate copy. Four append-only responsibility proposals have source-location metadata
+and provisional labels; their basis stays `developer_assumption`. Existing roles and handoffs are not
+changed. The source-located assessment checklist is read after both analyses, and neither engine call
+receives the original source bodies or assessment criteria. The proposal questions themselves are
+explicit development generation inputs, not an independent reference set.
+
+The actual candidate matches four previously unmatched tags but exposes four missing owners. This is
+expected registry behavior, not a quality score. Both outputs are in a new unscored packet; the original
+public packets and normal registry are preserved. Details and reproduction: [public-case protocol](public_cases/README.md).
+
+## November 1 fictional dependency demonstration: developmental inspection
+
+Artifacts: `local/submission-20261101/MODEL_CHECK_REVIEW.md` and the two model-check folders.
+With the same linked fictional case, local qwen3:0.6b completed but offered generic charging
+recommendations rather than useful movement-time/dispatch/staffing reasoning. qwen3:1.7b timed
+out at its configured 120-second limit; the failure is retained separately. Neither result justifies
+promoting a model or claiming an accuracy improvement. Default provider settings are unchanged.
+This is AI-assisted development inspection, not a human assessment or independent validation;
+no grades were filled. Assessment criteria and source documents were not generation inputs.

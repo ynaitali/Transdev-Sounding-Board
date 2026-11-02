@@ -1,0 +1,13 @@
+{
+  "scenario_id": "public_zhn_electric_depots_development",
+  "authored_by": "AI-assisted developer preparation; not independently reviewed",
+  "status": "provisional",
+  "issues": [
+    {"id": "depot-grid", "description": "Depot and charging readiness: site, grid connection and capacity dependencies.", "critical": true, "basis": "source_reference", "reference": "ZHN evaluation, pp. 16–17; PIANOo transfer guidance overview. These are different contexts."},
+    {"id": "permits", "description": "Municipal permitting and explicit coordination of depot responsibilities.", "basis": "source_reference", "reference": "ZHN evaluation, p. 17."},
+    {"id": "staffing", "description": "Depot-location uncertainty can affect required drivers, duties and staff communication.", "critical": true, "basis": "source_reference", "reference": "ZHN evaluation, pp. 17–18."},
+    {"id": "fleet", "description": "Bus delivery readiness and a workable contingency for unavailable vehicles.", "critical": true, "basis": "source_reference", "reference": "ZHN evaluation, pp. 2–3 and chapter 2."},
+    {"id": "incident", "description": "Incident handoffs between operator, emergency response and recovery parties.", "critical": true, "basis": "source_reference", "reference": "NIPV Incidentmanagement zero-emissiebussen (2024), sections 3.4 and 4; general guidance, not a ZHN incident finding."},
+    {"id": "asset-transfer", "description": "Clarify infrastructure ownership, battery maintenance and transfer of grid capacity where applicable.", "basis": "source_reference", "reference": "PIANOo overview of third CROW update (December 2024); applicability to this case requires review."}
+  ]
+}

@@ -20,3 +20,7 @@ Quality-assessment increment: concealed-label review packets, editable frozen ch
 review drafts and history, explicit identity reveal, separate failure counts and critical unresolved issues are implemented.
 This enables human scoring; independent case material and real quality ratings remain pending.
 The larger local candidate is tested separately and is not promoted automatically.
+
+Evidence-workflow evaluation preparation now exports frozen analysis/source/search/history packets
+with an ungraded manual worksheet. Independent cases, authenticated reviewer provenance and actual
+analytical validation remain pending; illustrative workflow checks do not satisfy that milestone.

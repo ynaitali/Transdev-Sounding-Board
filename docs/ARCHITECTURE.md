@@ -107,3 +107,62 @@ acceptance changes the original hypothesis status. No semantic entailment check 
 Imported references are never fetched, and source text never enters a model or tool call in
 this slice. Importers must choose provenance; unknown publication dates remain unknown.
 `evidence_ui.py` uses native controls and literal text rendering. No runtime dependency added.
+
+`evidence_evaluation.py` is an assessment-only offline exporter. A read-only SQLite connection backs
+up the database to a temporary local snapshot before reading the run, current organization corpus,
+search probes and pinned evidence history. It exports a content digest and blank manual worksheet
+with exclusive file creation. It does not write evaluation tables, call providers, import criteria
+into generation, compute grades or change evidence status. See `QUALITY_ASSESSMENT.md` for the protocol.
+
+`public_benchmark.py` prepares one explicit public development case offline. The scenario and
+unchanged illustrative organization go into the rule engine first; sources and the provisional
+rubric are read only afterwards. The utility produces a separate database and the existing evidence
+and assessment packet formats, with judgments unset. Local PDF extraction is a developer preparation
+step with a stable byte copy and fixed subprocess arguments, not automatic document execution or
+product PDF-import support. Public reference roles and paraphrase limitations are recorded separately.
+
+## Handoff finding scope — rules-0.2.0
+
+A directly matched responsibility retains its configured consequence/question. For a non-safety
+responsibility selected only through a dependency, the engine describes the consultation need and
+asks about the active handoff explanation(s), rather than copying every operational topic from that
+responsibility. All active inbound handoff explanations are retained, including converging paths;
+transitive selection, cycle protection and owner gaps remain. Precautionary safety findings keep
+their configured consequence/question even when selected indirectly. All findings remain hypotheses.
+
+This changes finding wording, not the applicability of stored dependency links. The application
+still cannot determine whether a configured link fits a particular operational case. Review that
+question explicitly; a graph relationship is not evidence of a real project dependency. Version
+`rules-0.2.0` gives new analyses distinct IDs while saved earlier runs/reviews stay unchanged.
+
+The public-case utility also accepts explicit `CandidateRegistryProposal` data. Strict Pydantic
+schemas admit only provisional developer assumptions with known source IDs and reject owner fields
+or approved-status claims. A candidate copy appends responsibilities and user-assumption provenance;
+it cannot replace existing responsibilities or assign owners. Both variants use the same scenario
+and engine, with the checklist excluded from generation. Candidate artifacts include source-version
+traceability, missing-owner diagnostics and an unscored two-output assessment packet. No adoption
+workflow or live registry mutation is implemented by this experiment.
+
+## Isolated fictional demo
+
+`demo.py` prepares an invented scenario and two explicitly illustrative planning notes, reusing the
+public-inspired provisional responsibilities as background inputs. Four validated placeholder
+positions are added only to a new demo organization/database, whose registry is initialized before
+the existing UI opens it. Setup rejects existing output directories and invalid/unlabeled mappings.
+The original registry and public-case snapshots are not touched. No engine, model or UI semantics
+change; imports remain data and no provider or external reference is invoked.
+
+Demo names/remits/constraints identify placeholders as unconfirmed. Although placeholder assignment
+satisfies graph ownership references, `demo-setup.json` explicitly retains actual owners as null and
+ownership confirmation as false. Scenario assumptions and report labels preserve fictional status.
+Evidence sources use illustrative provenance; review worksheets are blank and no ratings, acceptance
+or evidence judgments are seeded. See `docs/DEMO.md` for the local startup and presentation flow.
+
+## Traceable dependency routes (rules-0.3.0)
+
+Indirect selections now include one shortest registry route per direct trigger and destination,
+with responsibility names, trigger and handoff IDs. Breadth-first traversal is cycle-safe and
+uses handoff IDs to break route ties deterministically. All immediate inbound explanations remain
+visible, including alternate routes. Supplied relationships require applicability review; a route
+is not causal evidence. Handoff-only non-safety findings request interface-specific information
+and evidence or remaining unknowns. Direct matches and safety hypotheses retain their questions.

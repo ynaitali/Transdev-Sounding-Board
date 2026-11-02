@@ -1,0 +1,99 @@
+{
+  "status": "provisional",
+  "basis": "developer_assumption",
+  "authored_by": "AI-assisted developer preparation; not independently reviewed",
+  "responsibilities": [
+    {
+      "responsibility": {
+        "id": "proposed_charging_infrastructure",
+        "name": "Provisional: Charging infrastructure readiness",
+        "tags": [
+          "charging_infrastructure"
+        ],
+        "asset_ids": [],
+        "process_ids": [],
+        "question": "Who should own charger commissioning and maintenance, and what vehicle compatibility, acceptance checks and fallback arrangements need agreement before service starts?",
+        "consequence": "Could charger commissioning or unavailable charging equipment constrain vehicle readiness?",
+        "category": "operations"
+      },
+      "rationale": "Propose an ownerless readiness responsibility; actual commissioning ownership and applicability require human review.",
+      "references": [
+        {
+          "source_id": "zhn",
+          "location": "Section 2.4.2, pp. 16\u201317"
+        },
+        {
+          "source_id": "vra",
+          "location": "Project announcement; separate project context only"
+        }
+      ]
+    },
+    {
+      "responsibility": {
+        "id": "proposed_grid_connection",
+        "name": "Provisional: Grid connection and capacity",
+        "tags": [
+          "grid_connection"
+        ],
+        "asset_ids": [],
+        "process_ids": [],
+        "question": "Who should confirm the grid connection, usable contracted capacity and energisation date with the relevant parties, and how would a shortfall change depot and service planning?",
+        "consequence": "Could unavailable or insufficient contracted power prevent the planned charging operation?",
+        "category": "operations"
+      },
+      "rationale": "Propose capacity coordination separately from charger commissioning; no available capacity or named organization is assumed.",
+      "references": [
+        {
+          "source_id": "zhn",
+          "location": "Section 2.4.2, pp. 16\u201317"
+        },
+        {
+          "source_id": "pianoo",
+          "location": "Overview: transfer of connections and contracted capacity; applicability requires review"
+        }
+      ]
+    },
+    {
+      "responsibility": {
+        "id": "proposed_permits",
+        "name": "Provisional: Depot permitting coordination",
+        "tags": [
+          "permits"
+        ],
+        "asset_ids": [],
+        "process_ids": [],
+        "question": "Who should coordinate site permissions and applicable municipal procedures, which approvals remain unresolved, and how do their lead times affect depot commissioning?",
+        "consequence": "Could unresolved site permissions or permit lead times delay depot readiness?",
+        "category": "operations"
+      },
+      "rationale": "Propose a coordination responsibility, not a legal determination of which permits are required or who holds them.",
+      "references": [
+        {
+          "source_id": "zhn",
+          "location": "Section 2.4.2, p. 17"
+        }
+      ]
+    },
+    {
+      "responsibility": {
+        "id": "proposed_workforce",
+        "name": "Provisional: Workforce readiness and depot changes",
+        "tags": [
+          "workforce"
+        ],
+        "asset_ids": [],
+        "process_ids": [],
+        "question": "Who should coordinate required staffing, recruitment and onboarding, and how would different depot locations or charging movements affect duties and staff communication?",
+        "consequence": "Could depot-location or charging-plan changes create staffing and onboarding constraints?",
+        "category": "operations"
+      },
+      "rationale": "Propose a staffing coordination responsibility without assuming a Transdev department, headcount, employment arrangement or owner.",
+      "references": [
+        {
+          "source_id": "zhn",
+          "location": "Sections 2.4.2\u20132.4.3, pp. 17\u201318"
+        }
+      ]
+    }
+  ]
+}

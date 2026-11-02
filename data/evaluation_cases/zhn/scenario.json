@@ -1,0 +1,22 @@
+{
+  "id": "public_zhn_electric_depots_development",
+  "name": "Public development case: electric buses and charging depots",
+  "description": "Prepare the introduction of electric buses and charging depots for a regional bus concession. Identify affected operational responsibilities, dependencies and questions to resolve before service starts.",
+  "impact_tags": [
+    "hardware",
+    "power",
+    "scheduling",
+    "driver_workload",
+    "safety",
+    "charging_infrastructure",
+    "grid_connection",
+    "permits",
+    "workforce"
+  ],
+  "assumptions": [
+    "Developer-authored reconstruction inspired by the public Zuid-Holland Noord evaluation; not the original project brief or a held-out case.",
+    "Scope tags are developer-selected; this is not an independent scope annotation.",
+    "The baseline uses the existing illustrative organization unchanged. Any candidate registry variation must be labeled separately; neither represents Qbuzz or Transdev's actual organization.",
+    "Do not assume depot sites, available grid capacity, delivery dates, staffing levels or ownership have been confirmed."
+  ]
+}

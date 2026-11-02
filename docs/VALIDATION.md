@@ -117,3 +117,98 @@ No new Python runtime dependencies were introduced; `pip check` reports no broke
 - These checks establish workflow behavior, not analytical accuracy, accessibility certification
   or independent expert validation. Search is literal retrieval; a human relationship judgment
   is not semantic verification. Imported text is not used by model reasoning in this slice.
+
+## Evidence evaluation preparation — 30 October 2026
+
+- Full unittest discovery: **87 tests pass**, including six new evidence-packet checks.
+  Coverage includes unset judgments, retrieval misses retained alongside the corpus, organization
+  isolation, invalid scope references, pinned historical versions, conflicts/withdrawals, unchanged
+  live database bytes, no model calls, instruction text retained as data and exclusive CLI exports.
+- A separate ignored illustrative database imported both fictional source drafts and exported a packet
+  through the CLI. Three probes returned 2, 1 and 0 passages; all review fields remained unset.
+  This is a software workflow check, not relevance/support scoring or operational validation.
+- `pip check` passes; no dependencies changed. No engine or UI changes were made in this increment.
+- The existing spare-parts packet was inspected without adding ratings or reveal events: six outputs,
+  one failure, zero complete assessments. Independent operational evidence and review remain pending.
+
+## Public-source development case — 30 October 2026
+
+- **91 tests pass** in full discovery, including four public-case checks for answer-key/source
+  separation from generation, unset assessments, unchanged registry responsibilities, pinned source
+  representations, overwrite rejection and missing-input failure without a partial artifact directory.
+- The actual offline preparation ran with two downloaded PDFs, extracted using local `pdftotext`,
+  and three labeled web-source paraphrases. The isolated database contains five source entries,
+  one rule output and an assessment packet with zero completed reviews and no identity reveal.
+- The run leaves four explicitly selected scope tags unmatched: charging infrastructure, grid
+  connection, permits and workforce. This is registry behavior, not an issue-coverage score.
+- All five original illustrative scenarios also ran through CLI JSON/Markdown export successfully.
+  `pip check`, whitespace check and a focused secret-pattern scan pass. No Python dependency or
+  engine/UI change. Original downloads, database, extracted corpus and generated packets stay local.
+- Independent reviewer judgments and operational accuracy validation remain pending. The public
+  retrospective case was inspected during development and is not held out. Relevance of generic
+  rule questions and applicability of cross-project references are explicitly left for assessment.
+
+## Handoff finding scope correction — 30 October 2026
+
+- **96 full-suite tests pass**. Five engine regressions cover the public case's narrowed operational
+  question, direct tag/process matches retaining their questions, precautionary indirect safety,
+  converging/transitive/cyclic handoffs with owner gaps, and separate versioned runs/review history.
+- All five illustrative scenarios ran through CLI JSON/Markdown export after the engine change.
+- A new public-case packet was generated with `rules-0.2.0`. Its cleaning consultation describes the
+  configured handoff, without the generic replenishment question. The original `rules-0.1.0` packet
+  files and normal database were compared by SHA-256 before/after preparation and were unchanged.
+  All four unmatched public-case scope tags remain visible. No quality grades were filled.
+- `pip check`, diff whitespace check and focused secret-pattern scan pass; dependencies unchanged.
+  No frontend files changed, so no browser rendering checks are claimed for this increment.
+- This is an AI-assisted developer finding-scope correction, not independently validated analytical
+  accuracy. Configured dependency applicability still requires operational review.
+
+## Provisional ownerless responsibility proposals — 30 October 2026
+
+- **100 full-suite tests pass**, including four additional public-benchmark checks for immutable
+  candidate copies, unchanged baseline findings/safety hypotheses, identical comparison inputs,
+  ownerless proposals, absent evidence promotion, checklist/source-body separation and rejection
+  of unknown references, replacement IDs, duplicate proposals, owner fields and approval claims.
+- The actual offline comparison prepared two new runs and one unscored assessment packet in
+  `local/public-benchmarks/candidate-responsibilities-01/`. Both outputs await review; zero completed
+  assessments, zero reveal events and zero evidence judgments were created.
+- Candidate responsibilities match the four explicitly supplied tags and remain four missing-owner
+  diagnostics. The refreshed baseline's findings, operational description and impact tags were
+  compared with the preserved rules-0.2.0 public-case output and match. Scenario provenance wording
+  now distinguishes baseline and candidate registries; historical artifacts were not rewritten.
+- `pip check`, diff whitespace check and focused secret-pattern scan pass. No Python dependency,
+  rule engine or frontend change in this increment. Normal registry data is not opened or edited.
+- Proposal usefulness and source applicability remain ungraded. This developer-tailored registry
+  experiment establishes neither independent validation nor held-out analytical accuracy.
+
+## Fictional demo with placeholder positions — 1 November 2026
+
+- **106 full-suite tests pass**, including six demo checks: explicit placeholder mapping, illustrative
+  source provenance, absent evidence promotion/grades, persisted custom registry without reseeding,
+  rejection of invalid role mappings, preservation of edited demos and historical runs, and no model,
+  network or checklist requirement. Tests are internal; no separate tester is assumed.
+- Actual local demo prepared at `local/demos/electric-depot-20261101/`, with an invented electric-bus
+  proposal, two fictional planning notes and four clearly labeled placeholder positions. Actual owner
+  fields remain null/unconfirmed. Nothing was added to the normal registry or original public cases.
+- The existing workbench ran on localhost port 8517 against the demo database. Real Chromium inspected
+  saved results, placeholder roles/remits and source search at 1440×1000, 1280×800 and 390×844. Captures
+  in `local/design/demo-20261101/` were visually inspected; no page errors or horizontal overflow were
+  detected in the tested screens. No frontend files or rule engine changed in this increment.
+- `pip check`, diff whitespace check and a focused secret-pattern scan pass. No dependency was added.
+  No model, cloud service, actual Transdev example, operational outcome, pre-filled judgment or grade
+  was required. These are demonstration/software checks, not independent analytical validation.
+
+## November 1 submission demonstration increment
+
+Tested internally: 109 full-suite tests passed, including shortest-route/cyclic-graph coverage,
+fictional dependency correction, preserved snapshots and absence of fabricated source judgments.
+All five original scenarios exported with rules-0.3.0. Logs and outputs are in
+`local/submission-20261101/`. Dependency and whitespace checks passed; no runtime dependency added.
+
+Actual Chromium exercised the provisional graph, explanations, evidence inspection and registry
+correction on a separate preview database. Desktop/laptop/mobile captures showed no detected
+horizontal overflow. The initial mobile automation was intercepted by the open navigation sidebar;
+a separate corrected read-only check closed it and completed. The correction result was recaptured
+with its affected role visible. Two actual silent recordings are retained, not a combined video.
+The six-page A4 PDF was rendered, text-checked and visually inspected. No frontend files changed.
+These checks establish workflow behavior, not operational accuracy or independent user validation.

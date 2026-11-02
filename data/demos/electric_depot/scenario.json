@@ -1,0 +1,13 @@
+{
+  "id": "fictional_electric_depot_demo",
+  "name": "DEMO ONLY — Electric buses at Demo Depot North",
+  "description": "Fictional demonstration: introduce four battery-electric buses at the invented Demo Depot North, add overnight charging and change morning dispatch arrangements. Explore which positions to consult, practical handoffs and questions to resolve before a pilot.",
+  "impact_tags": ["hardware", "power", "scheduling", "driver_workload", "safety", "charging_infrastructure", "grid_connection", "permits", "workforce"],
+  "assumptions": [
+    "Everything about this project, depot and its planning documents is fictional and created for a demonstration; this is not a Transdev project or historical outcome.",
+    "The four new positions are explicitly labeled placeholders. No real employee or confirmed responsibility owner is assigned.",
+    "The proposed responsibilities and scope tags are developer assumptions. Public-reference metadata, where present, provides background only and does not verify this invented case.",
+    "No launch date, available power capacity, permit approval, completed training or successful pilot is established.",
+    "This demonstration shows application behaviour. It does not establish independently validated analytical accuracy."
+  ]
+}

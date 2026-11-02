@@ -100,3 +100,20 @@ exempts only these two files from whitespace warnings. Project source and CSS re
   the existing Python UI already provides working forms and tests. See DESIGN.md.
 - Vector databases / RAG frameworks deferred: literal search plus explicit human source judgment
   is inspectable and sufficient to test this workflow. Automated citation entailment is not claimed.
+
+## Public-case development preparation (30 October 2026)
+
+`transdev.public_benchmark` invokes the already installed Poppler `pdftotext` command only for two
+explicitly supplied local PDFs, using fixed subprocess arguments without a shell or network calls.
+This is a repository development utility, not a bundled Python dependency or product PDF importer.
+Public URLs, dates, representations and limitations are in `docs/public_cases/sources.json`.
+Original PDFs and normalized full-text snapshots remain ignored local artifacts. Three web-source
+entries are short attributed developer paraphrases; they must not be quoted as original wording.
+No proprietary application code, new Python package, model download or cloud service was added.
+
+## Local recording tool (November 1)
+
+Playwright's FFmpeg v1013 development binary was downloaded to ignored
+`local/tools/playwright/` for internal browser recordings. It is not an application dependency,
+not included in runtime lockfiles and not distributed with the application. No model downloaded,
+cloud service purchased or runtime dependency introduced for this increment.
