@@ -166,3 +166,22 @@ uses handoff IDs to break route ties deterministically. All immediate inbound ex
 visible, including alternate routes. Supplied relationships require applicability review; a route
 is not causal evidence. Handoff-only non-safety findings request interface-specific information
 and evidence or remaining unknowns. Direct matches and safety hypotheses retain their questions.
+
+## Opt-in compact generation experiment
+
+`compact_reasoning.py` builds bounded per-handoff/responsibility requests from an already reviewed
+scope. It retains all rules, validates unit-specific references and rejects the entire candidate
+if any unit fails. `reasoning_experiment.py` freezes development inputs and compares this workflow
+with the existing baseline, keeping separate audits/errors and leaving grades unset. The normal UI
+and model defaults are unchanged. See [COMPACT_REASONING.md](COMPACT_REASONING.md) for limits,
+reproducibility and the distinction between structured validity and analytical usefulness.
+
+## Curated source-context passenger demonstration
+
+`passenger_demo.py` validates a separate catalog of short public-source excerpts, curated needs,
+conditional rules and explicit design states. It produces hypothesis-only perspective feedback
+plus the unchanged operational analysis. The source hash pins an excerpt, not a full document
+or semantic support. There is no model, automatic retrieval, imported instruction execution or
+runtime URL fetch. `passenger_demo_ui.py` presents the bounded comparison and optional unknown inputs.
+A separate append-only `passenger_demo_reviews` table freezes the entire catalog, design and
+operational run; it is not an EvidenceStore human judgment or quality assessment. See PASSENGER_DEMO.md.

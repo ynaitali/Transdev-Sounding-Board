@@ -183,3 +183,37 @@ out at its configured 120-second limit; the failure is retained separately. Neit
 promoting a model or claiming an accuracy improvement. Default provider settings are unchanged.
 This is AI-assisted development inspection, not a human assessment or independent validation;
 no grades were filled. Assessment criteria and source documents were not generation inputs.
+
+## November 2 compact-workflow development comparison
+
+Implemented the opt-in experiment described in [COMPACT_REASONING.md](COMPACT_REASONING.md).
+Three explicit fixture configurations (charging relocation, workshop shifts, spare-parts lockers)
+were frozen before running baseline then compact with the same installed qwen3:0.6b revision.
+All six variants completed: baseline added one finding per case; compact returned no finding in
+all eleven unit calls. Rule findings, safety, selections, handoffs and gaps were preserved.
+
+Observed seconds, baseline/compact: charging 47.0/104.3, workshop 46.1/17.5, spare parts 64.9/58.5.
+These are single development passes with unequal total budgets and concurrent internal testing
+for part of the run, not controlled latency benchmarks. The baseline outputs included generic
+charging recommendations, timetable restatement and repeated cleaning/scheduling questions.
+Abstention avoids these additions but does not establish useful inference or improved accuracy.
+No quality grades were filled; no independent human assessment occurred. Default unchanged.
+
+Actual results and integrity inspection: `local/compact-reasoning-20261102/RESULTS.md`;
+raw/frozen records: sibling `comparison/`. Fourteen completed generation records share one model
+digest. Source snapshots match the frozen implementation hashes. No documents or assessment
+criteria entered generation. The final runner's reporting/metadata refinements did not change
+inference or prompts. No larger model was downloaded or silently substituted.
+
+## Source-context comparison, November 3
+
+The passenger-information slice provides a small deterministic comparison over curated public
+source context, without further model inference or new hardware. It checks that adding a visual
+channel or automating a trigger changes the relevant authored feedback, while an unchanged audio
+channel does not imply improved audibility. Unknown features remain unknown. Catalog/rules/design
+snapshots and unchanged operational findings are retained. See PASSENGER_DEMO.md.
+
+This demonstrates traceable conditional behavior for one configured case. It is not a held-out
+accuracy benchmark, independent semantic source verification or prediction of Transdev passenger
+responses. All quality grades remain unset; no source-support judgments are fabricated. Existing
+small-model failures/abstentions are preserved and do not become successes through this demo.

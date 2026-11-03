@@ -15,6 +15,7 @@ from .store import Store
 from .evidence import EvidenceStore
 from .evidence_ui import library as evidence_library, finding_evidence
 from .guided_ui import guided_review
+from .passenger_demo_ui import main as passenger_demo
 from .assessment_ui import main as assessment_desk
 from .presentation import apply_style, brand, page_header, section_heading, field_guide, consultation_note, sidebar_context
 
@@ -210,13 +211,14 @@ def show_run(store: Store, run):
     org = run.organization
     evidence = EvidenceStore(store).bundle(run.id)
     st.subheader(run.scenario.name)
-    st.caption(f'Saved analysis {run.id[:12]} · {run.engine_version} · knowledge captured at analysis time')
+    st.caption('Saved review · ' + run.id[:12] + ' · illustrative context; potential impacts need investigation')
     st.write(run.scenario.description)
     if run.scenario.assumptions:
         with st.expander('Assumptions supplied with this idea'):
             for assumption in run.scenario.assumptions:
                 st.write(assumption)
-    with st.container(key='run-summary'):
+    with st.expander('Review details and counts'):
+        st.caption(f'Analysis method: {run.engine_version}. Counts describe this saved output, not its accuracy.')
         cols = st.columns(3)
         cols[0].metric('People to consult', len(run.selections))
         cols[1].metric('Questions to validate', len(run.findings))
@@ -228,7 +230,7 @@ def show_run(store: Store, run):
     if not run.selections:
         st.warning('No stakeholders matched. Review the scope and organization before drawing conclusions.')
     st.caption('All consequences below remain hypotheses. Source judgments are recorded separately in Evidence. Additional stakeholders may be missing from the supplied registry and scope.')
-    consultation_tab, finding_tab, handoff_tab, evidence_tab = st.tabs(['Who to consult', 'Questions & review', 'Operational handoffs', 'Evidence'], key='run-tabs-' + run.id, on_change='rerun')
+    consultation_tab, finding_tab, handoff_tab, evidence_tab = st.tabs(['Feedback by perspective', 'Questions & review', 'Operational handoffs', 'Evidence'], key='run-tabs-' + run.id, on_change='rerun')
     with evidence_tab:
         finding_evidence(store, run, display_error)
     with consultation_tab:
@@ -237,16 +239,23 @@ def show_run(store: Store, run):
             with st.container():
                 questions = [question for finding in run.findings if finding.responsibility_id in persona.responsibility_ids
                              for question in finding.open_questions]
-                consultation_note(number, persona.name, label(org.departments, persona.department_id), questions)
-                if persona.remit:
-                    st.write(persona.remit)
-                if persona.priorities:
-                    st.write('Priorities to check: ' + '; '.join(persona.priorities))
+                consultation_note(number, persona.name, label(org.departments, persona.department_id), [])
+                impacts = [f for f in run.findings if f.responsibility_id in persona.responsibility_ids]
+                st.markdown('**Potential impacts — hypotheses**')
+                for finding in impacts:
+                    st.text(('Safety: ' if finding.category == 'safety' else '') + finding.consequence)
+                st.markdown('**Before a pilot, ask**')
+                for question in dict.fromkeys(questions):
+                    st.text('• ' + question)
                 with st.expander(f'Why consult {persona.name}?'):
+                    if persona.remit:
+                        st.write(persona.remit)
+                    if persona.priorities:
+                        st.write('Priorities to check: ' + '; '.join(persona.priorities))
+                    if persona.constraints:
+                        st.write('Constraints to check: ' + '; '.join(persona.constraints))
                     for reason in selection.reasons:
                         st.write(reason)
-                if persona.constraints:
-                    st.write('Constraints to check: ' + '; '.join(persona.constraints))
     reviews = store.reviews(run.id)
     with finding_tab:
         # Safety questions always appear, including after a dismissal.
@@ -305,15 +314,16 @@ def show_run(store: Store, run):
 
 def explore(store: Store, base: Revision):
     org = base.organization
-    page_header('IDEA REVIEW / BEFORE THE PILOT', 'A closer look, before the pilot.',
-                'Work through an idea. Find the people and practical questions that deserve a conversation.')
-    workflow = st.selectbox('Review workflow', ['guided', 'manual'],
-        format_func=lambda value: 'Describe → review scope → analyze' if value == 'guided' else 'Set scope manually')
+    if st.session_state.get('idea_review_stage') != 'done':
+        page_header('IDEA REVIEW / BEFORE THE PILOT', 'Review an idea',
+                    'Describe a change, check the affected perspectives, and explore potential impacts before a pilot.')
+    with st.expander('Advanced review options'):
+        workflow = st.selectbox('Review workflow', ['guided', 'manual'],
+            format_func=lambda value: 'Step-by-step idea review' if value == 'guided' else 'Set scope manually')
     if workflow == 'guided':
         guided_review(store, base, display_error)
         if 'active_run' in st.session_state:
             st.divider()
-            st.caption('Saved brief below. Only a successful confirmed analysis replaces it.')
             show_run(store, store.load(st.session_state['active_run']))
         return
     workspace, guide = st.columns([2.1, 1], gap='large')
@@ -416,8 +426,8 @@ def main():
         base = Revision.model_validate(st.session_state['registry_base'])
         with st.sidebar:
             brand()
-            page = st.radio('Workspace', ['Explore an idea', 'Organization', 'Saved reviews', 'Evidence library', 'Change history', 'Assess quality'],
-                format_func=lambda value: {'Explore an idea': 'Idea workspace', 'Organization': 'People & responsibilities',
+            page = st.radio('Workspace', ['Explore an idea', 'Passenger demo', 'Organization', 'Saved reviews', 'Evidence library', 'Change history', 'Assess quality'],
+                format_func=lambda value: {'Explore an idea': 'Idea workspace', 'Passenger demo': 'Passenger demo', 'Organization': 'People & responsibilities',
                     'Saved reviews': 'Saved reviews', 'Evidence library': 'Evidence library', 'Change history': 'Knowledge history', 'Assess quality': 'Assess quality'}[value], label_visibility='collapsed')
             sidebar_context(base.revision)
             if st.button('Refresh knowledge'):
@@ -426,7 +436,9 @@ def main():
             st.caption('Developed by Youssef Naitali · Challenge prototype')
         if 'notice' in st.session_state:
             st.success(st.session_state.pop('notice'))
-        if page == 'Assess quality':
+        if page == 'Passenger demo':
+            passenger_demo(store, base.organization, display_error)
+        elif page == 'Assess quality':
             assessment_desk(store, display_error)
         elif page == 'Evidence library':
             evidence_library(store, base.organization, display_error)
@@ -445,7 +457,8 @@ def main():
             else:
                 st.info('Map an idea first. Its questions and reviews will be saved here.')
         else:
-            explore(store, base)
+            with st.container(key='idea-workspace'):
+                explore(store, base)
     except (OSError, sqlite3.Error) as error:
         st.error(f'Local data could not be accessed: {error}')
         st.stop()

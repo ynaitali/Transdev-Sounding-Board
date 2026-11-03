@@ -86,3 +86,17 @@ and editable assumptions, not independent discovery or proof that staffing is ir
 The November 1 internal recording and six-page submission draft are under
 `local/submission-20261101/`; start with its README.md. All positions remain placeholders,
 all source judgments and quality grades remain unset. The recording uses a separate preview DB.
+
+## Offline competition presentation (November 2)
+
+The owner chose to use existing hardware and capabilities for the demo. No remote GPU, hosted
+model or further model tuning is required. Run `bash scripts/run_demo.sh` from the repository root
+to prepare/reuse the isolated offline presentation and launch the existing UI on localhost:8517.
+Use `--prepare-only` for rehearsal setup without a server. Existing directories are reused without
+reseeding; unrelated/incomplete directories and occupied ports are refused.
+
+Follow [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for a five-minute explanation, exact snapshot selection,
+evidence caveats and an offline report fallback. Present explainable configured relationships,
+source inspection and preserved corrections. Optional model reasoning remains experimental and
+is not presented as a demonstrated insight engine. The previous portable GPU package is optional
+research preparation, not a requirement for this demo or a claim of completed GPU testing.

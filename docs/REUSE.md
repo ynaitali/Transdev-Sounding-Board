@@ -117,3 +117,19 @@ Playwright's FFmpeg v1013 development binary was downloaded to ignored
 `local/tools/playwright/` for internal browser recordings. It is not an application dependency,
 not included in runtime lockfiles and not distributed with the application. No model downloaded,
 cloud service purchased or runtime dependency introduced for this increment.
+
+## Compact reasoning experiment (November 2)
+
+Reused the existing Pydantic schemas, reviewed-scope validation, deterministic analysis, provider
+boundary, SQLite audit and report exports. No framework, retrieval stack, agent system or runtime
+dependency added. General inspiration: Anthropic's simple workflow decomposition and Microsoft's
+graph-local context. Primary links and application-specific limits are in COMPACT_REASONING.md.
+
+## Passenger-information source excerpts (November 3)
+
+Used short attributed excerpts from RNIB Cymru research recommendations, an Action on Hearing Loss
+(now RNID) consultation response and UK Department for Transport guidance. Full URLs, exact selected
+text, locations, date uncertainty and scope caveats are in the catalog and PASSENGER_DEMO.md.
+No full reports, survey microdata, proprietary code or third-party persona datasets were copied.
+UK context is not a Dutch legal requirement. Source implications and rules are developer-authored
+hypotheses. No dependency, scraping framework, model download or cloud service added.

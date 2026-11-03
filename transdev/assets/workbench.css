@@ -105,3 +105,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .st-key-finding-evidence [data-testid="stCaptionContainer"] p { color: var(--td-muted); }
 .st-key-evidence-workspace [data-testid="stCaptionContainer"],
 .st-key-finding-evidence [data-testid="stCaptionContainer"] { opacity: 1; }
+
+/* Keep the idea workflow compact and its evidence boundaries legible. */
+.st-key-idea-workspace h1 { font-size: 1.75rem !important; line-height: 1.25 !important; letter-spacing: -.035em; }
+.st-key-idea-workspace [data-testid="stCaptionContainer"] { opacity: 1; }
+.st-key-idea-workspace [data-testid="stCaptionContainer"] p { color: var(--td-muted); }
+.st-key-idea-workspace [data-testid="stText"] { white-space: pre-wrap; overflow-wrap: anywhere; font-family: Manrope, Arial, sans-serif; font-size: .875rem; line-height: 1.65; }
+
+/* Source-context comparison: plain reading order with compact perspective headings. */
+.st-key-passenger-demo h1 { font-size: 1.75rem !important; line-height: 1.25 !important; }
+.st-key-passenger-demo h3 { font-size: 1.2rem !important; }
+.st-key-passenger-demo [data-testid="stCaptionContainer"] { opacity: 1; }
+.st-key-passenger-demo [data-testid="stCaptionContainer"] p { color: var(--td-muted); }
+.st-key-passenger-demo [data-testid="stText"] { white-space: pre-wrap; overflow-wrap: anywhere; font-family: Manrope, Arial, sans-serif; font-size: .875rem; line-height: 1.65; }

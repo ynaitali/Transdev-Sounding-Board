@@ -14,7 +14,7 @@ No staffing assumptions: Youssef is the sole developer. No public deployment or 
 
 Product direction: prioritize useful discoveries, visible evidence boundaries and few-step workflows. Measure analytical quality and usability; do not treat an attractive interface as validation.
 
-Next accuracy task: obtain independently reviewed operational cases and assess a stronger model against the preserved baselines; prioritize actionable, non-redundant questions over schema acceptance or finding counts. The evidence library now supports local illustrative sources; real authorized sources and independent review remain needed.
+Next accuracy task: review source applicability and the usefulness of conditional passenger feedback against the preserved development cases. The owner chose existing hardware and an offline demo; stronger-model/cloud work is deferred. A focused source-context comparison is implemented (PASSENGER_DEMO.md), while authorized operational data and independent review remain pending. Do not equate authored-rule tests with measured analytical accuracy.
 
 Quality-assessment increment: concealed-label review packets, editable frozen checklists, issue/finding judgments,
 review drafts and history, explicit identity reveal, separate failure counts and critical unresolved issues are implemented.

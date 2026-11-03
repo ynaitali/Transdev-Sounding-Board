@@ -212,3 +212,61 @@ a separate corrected read-only check closed it and completed. The correction res
 with its affected role visible. Two actual silent recordings are retained, not a combined video.
 The six-page A4 PDF was rendered, text-checked and visually inspected. No frontend files changed.
 These checks establish workflow behavior, not operational accuracy or independent user validation.
+
+## November 2 compact reasoning experiment
+
+Tested internally: 118 tests passed (`local/compact-reasoning-20261102/verified-tests.log`). Nine
+new checks cover unit coverage/order, bounded preflight before inference, preservation of rules
+and safety, immutable inputs, local references/evidence-field rejection, unique finding IDs,
+exact duplicate merging with retained provenance, missing owners, partial-failure audit and
+exclusive frozen comparison output with unset grades. Pip/whitespace/secret-pattern checks pass.
+
+Actual local inference completed six variants over three illustrative cases, with fourteen audited
+calls, not mocks. Frozen-input and implementation digests, identical rule findings/selections/
+handoffs/gaps and hypothesis-only outputs were checked. Compact returned no added hypotheses;
+no analytical-quality gain established. No engine/frontend/dependency change; no new browser
+checks or independent validation claimed. Existing normal/demo databases were not edited.
+
+## November 3 challenge/UI alignment correction
+
+Tested internally: 119 full-suite tests pass. A new AppTest covers example scope with an unmapped
+topic, back navigation retaining the idea/example, explicit confirmation, offline saved output,
+starting a new idea and preserving prior history. The untrusted-text regression now checks escaped
+role-heading HTML and literal question text in native text components. Existing registry/evidence/
+review workflows still pass. No engine, model, source-support or dependency behavior changed.
+
+Actual Chromium exercised example selection → explicit scope confirmation → saved feedback on an
+isolated demo copy, at1440×1000,1280×800 and390×844. Screenshots under
+`local/design/alignment-20261103/` were inspected and iterated: diagnostic detail moved behind an
+expander, headings reduced, caption contrast corrected, and repetitive result-page introduction
+removed. Scope controls and role feedback were captured separately after scrolling. No detected
+horizontal page overflow or page errors in the completed flow. A first automation pass hit a
+sidebar-resize race; another used stale imported UI modules before a verified server restart.
+Those failed checks were corrected and rerun, not counted as successful verification.
+
+Public brief/Q&A and prior owner-supplied summary reviewed with distinct attribution; actual
+capability gaps are in CHALLENGE_ALIGNMENT.md. No independent usability study or analytical quality
+validation is implied. Previous PDF/video submissions remain drafts/historical captures.
+
+## November 3 source-context passenger demonstration
+
+126 full-suite tests pass (`local/passenger-demo-20261103/tests.log`); seven new domain/UI checks
+cover differentiated A/B feedback, isolated single-feature changes, unknown branches, source/hash/
+reference rejection, unchanged operational safety, immutable excerpt/rule snapshots, exclusive CLI
+outputs and source text as inert data. The seven focused checks were rerun after the scoped heading
+refinement. All five original scenarios exported to the isolated `fixtures/` subdirectory. No core
+engine rule, registry, model provider or runtime dependency was changed. Pip and whitespace checks pass.
+
+The demo does not pre-fill semantic source judgments or accuracy grades. Quote hashes establish
+excerpt integrity only. Tests check authored behavior; they do not establish real passenger outcomes,
+UK-to-Dutch applicability, helpfulness of the rules or independently verified source entailment.
+See PASSENGER_DEMO.md for exact sources, date uncertainty and transfer limitations.
+
+Completed Chromium checks for the passenger slice covered both designs, hearing-loss/driver
+feedback, expanded source quotations/dates, saving both versions and custom unknown inputs at
+1440×1000, 1280×800 and 390×844. Inspected screenshots, reduced oversized perspective headings,
+and reran the flow. No detected horizontal page overflow or page errors in the completed run.
+Artifacts: `local/design/passenger-20261103/browser-verified.log` and sibling screenshots.
+Initial automation attempts hit selectbox opening, a non-unique hidden source locator and a native
+checkbox covered by its label; keyboard selection/scoped locators/visible-label interaction fixed
+those checks. These are internal workflow checks, not a user study or analytical validation.

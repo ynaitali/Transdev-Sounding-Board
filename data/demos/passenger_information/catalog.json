@@ -1,0 +1,188 @@
+{
+  "version": "passenger-information-0.1",
+  "retrieved_on": "2026-11-03",
+  "sources": [
+    {
+      "id": "rnib-audibility",
+      "title": "All aboard? Bus users with sight loss in Wales",
+      "publisher": "RNIB Cymru",
+      "url": "https://media.rnib.org.uk/documents/RNIB_Cymru_-_All_Aboard_-_Bus_Services_report_2025_1_1_1.pdf",
+      "document_date": "2025-05-29",
+      "locator": "PDF page 6, printed page 11; on-board accessibility recommendations",
+      "excerpt": "Ensure audio-visual announcements are clear and audible throughout the bus.",
+      "scope": "Recommendations informed by research with bus users with sight loss in Wales; not Transdev observations or Dutch legal requirements.",
+      "excerpt_sha256": "5b28c10fc57e75d3b866fac8bd1ac81c637a2dc1899b84b5dcf3afc2204e39a7"
+    },
+    {
+      "id": "rnid-visual",
+      "title": "Bus Services Act accessible information consultation response",
+      "publisher": "Action on Hearing Loss (now RNID)",
+      "url": "https://rnid.org.uk/wp-content/uploads/2020/05/Bus-Services-Act-Consultation-Response_Action-on-Hearing-Loss.pdf",
+      "document_date": null,
+      "locator": "PDF page 1, AIR01; original publication date not established",
+      "excerpt": "A lack of visual information can make a journey inconvenient at best and, in an emergency situation, potentially dangerous at worst.",
+      "scope": "UK consultation response discussing hearing-loss passenger research. Historical context; not a current Dutch requirement or a prediction for all passengers.",
+      "excerpt_sha256": "a2aa047b101000bc9aa51545edc89d32001cb34d6001666fa6fc6e5ef9c1f6ca"
+    },
+    {
+      "id": "dft-trigger",
+      "title": "Providing accessible information onboard local bus and coach services",
+      "publisher": "UK Department for Transport",
+      "url": "https://www.gov.uk/government/publications/providing-accessible-information-onboard-local-bus-and-coach-services/providing-accessible-information-onboard-local-bus-and-coach-services",
+      "document_date": "2024-10-17",
+      "locator": "Last updated date; Route direction at the start of the journey, triggering options",
+      "excerpt": "triggered by the driver pressing a virtual or physical button.",
+      "scope": "Operational option in guidance for Great Britain. It documents a manual task, not measured driver workload, stress or safety outcomes. Not Dutch legal advice.",
+      "excerpt_sha256": "8fadf10031ea170cbc348c49005b23f51b6ffca8b8f89285c1cf42c7978b2a87"
+    }
+  ],
+  "needs": [
+    {
+      "id": "audible-information",
+      "perspective": "Passenger with sight loss",
+      "source_id": "rnib-audibility",
+      "context": "Illustrative travel context: identifying the next stop without depending solely on a visual display.",
+      "need": "Clear and audible journey information throughout the bus.",
+      "interpretation": "Developer-curated need based on the recommendation; relevance to a Dutch route requires review."
+    },
+    {
+      "id": "visible-information",
+      "perspective": "Passenger with hearing loss",
+      "source_id": "rnid-visual",
+      "context": "Illustrative travel context: following the journey when spoken information may not be accessible.",
+      "need": "Journey information available in a usable visual form.",
+      "interpretation": "Developer-curated need from a UK consultation response; individual needs and the local context vary."
+    },
+    {
+      "id": "announcement-task",
+      "perspective": "Driver operating the service",
+      "source_id": "dft-trigger",
+      "context": "Illustrative operating role: providing journey information while carrying out the rest of the service.",
+      "need": "Understand whether an announcement requires a driver action.",
+      "interpretation": "Documented operating option, not a surveyed driver preference. Any competing-task consequence below is a developer hypothesis."
+    }
+  ],
+  "rules": [
+    {
+      "id": "audible-channel",
+      "need_id": "audible-information",
+      "feature": "audio",
+      "outcomes": {
+        "yes": {
+          "summary": "An audible channel is proposed; usability remains untested.",
+          "possible_benefit": "Spoken stop information could support identifying when to alight if it is timely, intelligible and available throughout the bus.",
+          "concern": "Audio being specified does not establish audibility or correct timing.",
+          "unknowns": [
+            "Actual audibility at different seats and wheelchair spaces",
+            "Correctness and timing of stop information"
+          ],
+          "next_check": "Ask passengers with sight loss to try a representative journey and record where information is missed."
+        },
+        "no": {
+          "summary": "The proposal has no audible journey-information channel.",
+          "possible_benefit": "No benefit for non-visual access is established by the specified channels.",
+          "concern": "Relying on visual information alone could leave passengers who cannot use the display without accessible stop information.",
+          "unknowns": [
+            "Alternative non-visual access or assistance"
+          ],
+          "next_check": "Review an audible or otherwise usable non-visual alternative with passengers with sight loss."
+        },
+        "unknown": {
+          "summary": "Audible information is unspecified.",
+          "possible_benefit": "Cannot assess potential non-visual access from this proposal.",
+          "concern": "Do not assume an audio channel exists.",
+          "unknowns": [
+            "Whether journey information will be available audibly"
+          ],
+          "next_check": "Specify the intended information channels before assessing this need."
+        }
+      }
+    },
+    {
+      "id": "visible-channel",
+      "need_id": "visible-information",
+      "feature": "visual",
+      "outcomes": {
+        "yes": {
+          "summary": "A visual channel is proposed; the access gap is not yet resolved.",
+          "possible_benefit": "Visible stop information could provide an alternative to announcements for passengers who cannot hear them.",
+          "concern": "A screen may still be unreadable, obstructed or inconsistent with the audio.",
+          "unknowns": [
+            "Readability and sightlines in a crowded bus",
+            "Whether audio and visual messages agree"
+          ],
+          "next_check": "Try the proposed display with passengers with hearing loss, including crowded-bus sightlines and disruption messages."
+        },
+        "no": {
+          "summary": "Audio-only information leaves a visual-access concern.",
+          "possible_benefit": "No visual alternative is established by the specified proposal.",
+          "concern": "Passengers who cannot hear the announcement may miss stop or disruption information.",
+          "unknowns": [
+            "Any other visual information available to the passenger"
+          ],
+          "next_check": "Explore an equivalent visible message and assess it with passengers with hearing loss."
+        },
+        "unknown": {
+          "summary": "Visual information is unspecified.",
+          "possible_benefit": "Cannot assess potential visual access from this proposal.",
+          "concern": "Do not treat an unspecified screen as an available alternative.",
+          "unknowns": [
+            "Whether equivalent information will be visible"
+          ],
+          "next_check": "Clarify the visual provision before assessing whether this need is addressed."
+        }
+      }
+    },
+    {
+      "id": "driver-trigger",
+      "need_id": "announcement-task",
+      "feature": "trigger",
+      "outcomes": {
+        "manual": {
+          "summary": "The proposal requires a driver action for each announcement.",
+          "possible_benefit": "Manual triggering may allow an announcement at a chosen moment; suitability is untested.",
+          "concern": "An additional button press could compete with other tasks; this is a hypothesis, not a measured workload effect.",
+          "unknowns": [
+            "When and how often the action occurs",
+            "Whether it conflicts with driving or boarding tasks"
+          ],
+          "next_check": "Walk through the task with a driver and safety representative; observe timing without assuming safe workload."
+        },
+        "automatic": {
+          "summary": "Routine triggering is automated; exception handling remains open.",
+          "possible_benefit": "Automation could remove the routine button press specified in the manual version.",
+          "concern": "Faults or incorrect location triggers may still require driver intervention; reduced overall workload is not established.",
+          "unknowns": [
+            "Failure detection, override and fallback responsibilities"
+          ],
+          "next_check": "Rehearse incorrect and missing announcements with a driver and establish the fallback procedure."
+        },
+        "unknown": {
+          "summary": "Who triggers the announcement is unspecified.",
+          "possible_benefit": "No change in driver tasks can be inferred.",
+          "concern": "Neither manual effort nor reliable automation can be assumed.",
+          "unknowns": [
+            "Trigger mechanism and responsible operator"
+          ],
+          "next_check": "Specify the trigger and fallback ownership before assessing driver impact."
+        }
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "audio_manual",
+      "name": "A — Audio only, manual trigger",
+      "audio": "yes",
+      "visual": "no",
+      "trigger": "manual"
+    },
+    {
+      "id": "audio_visual_auto",
+      "name": "B — Audio + visual, automatic trigger",
+      "audio": "yes",
+      "visual": "yes",
+      "trigger": "automatic"
+    }
+  ]
+}
