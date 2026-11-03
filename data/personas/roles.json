@@ -126,7 +126,8 @@
       "id": "driving",
       "name": "Drivers",
       "tags": [
-        "driver_workload"
+        "driver_workload",
+        "air_quality"
       ],
       "asset_ids": [
         "bus"
@@ -135,7 +136,7 @@
         "driving"
       ],
       "question": "How will the change affect the driver during routine and disrupted service?",
-      "consequence": "Changes could increase workload over a full shift.",
+      "consequence": "Changes could add workload, distraction or discomfort over a full shift.",
       "category": "safety"
     },
     {
@@ -178,7 +179,8 @@
       "name": "Onboard IT",
       "tags": [
         "onboard_it",
-        "audio"
+        "audio",
+        "vehicle_electrical"
       ],
       "asset_ids": [
         "onboard_it"

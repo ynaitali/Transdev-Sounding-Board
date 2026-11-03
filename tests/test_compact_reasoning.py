@@ -33,7 +33,7 @@ class CompactReasoningTests(unittest.TestCase):
 
     def test_plan_covers_handoffs_and_remaining_responsibilities_with_small_schema(self):
         prompts = compact_requests(self.base)
-        self.assertEqual(len(prompts), 4)
+        self.assertEqual(len(prompts), 5)
         handoffs = [p for p in prompts if p.context['handoff']]
         self.assertEqual({p.context['handoff']['id'] for p in handoffs}, {d.id for d in self.base.dependencies})
         covered = {p.context['focus_responsibility_id'] for p in prompts}

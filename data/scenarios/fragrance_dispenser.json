@@ -5,10 +5,12 @@
   "impact_tags": [
     "hardware",
     "power",
+    "vehicle_electrical",
     "consumables",
     "air_quality"
   ],
   "assumptions": [
-    "Equipment would be fitted inside a bus; no design or hazard evidence supplied."
+    "Equipment would be fitted inside a bus; no design or hazard evidence supplied.",
+    "If powered from the bus, the connection to the vehicle electrical system is unspecified."
   ]
 }

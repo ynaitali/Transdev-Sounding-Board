@@ -35,7 +35,7 @@ class InterfaceTests(unittest.TestCase):
         widget(self.app.selectbox, 'Start with').set_value('fragrance_dispenser').run()
         widget(self.app.button, 'Map operational questions').click().run()
         self.assertFalse(self.app.exception)
-        self.assertEqual(self.app.metric[0].value, '4')
+        self.assertEqual(self.app.metric[0].value, '6')
         self.assertTrue(any('HYPOTHESIS' in c.value for c in self.app.caption))
         widget(self.app.selectbox, 'Decision').set_value('dismiss')
         widget(self.app.text_input, 'Your name').set_value('Test reviewer')
@@ -46,7 +46,7 @@ class InterfaceTests(unittest.TestCase):
         self.assertEqual(store.reviews(run_id)[0].decision, 'dismiss')
         self.assertTrue(any('SAFETY' in exp.label and 'dismiss' in exp.label for exp in self.app.expander))
         self.page('Saved reviews')
-        self.assertEqual(self.app.metric[0].value, '4')
+        self.assertEqual(self.app.metric[0].value, '6')
         self.assertTrue(all(f.evidence_status == 'hypothesis' for f in store.load(run_id).findings))
 
     def test_persona_create_edit_remove_and_required_audit(self):

@@ -22,7 +22,8 @@ class EngineTests(unittest.TestCase):
 
     def test_fragrance_dependency_and_safety_visible(self):
         run = analyze(self.org, self.scenario('fragrance_dispenser'))
-        self.assertEqual({s.persona_id for s in run.selections}, {'workshop', 'cleaning', 'access', 'safety'})
+        # Transdev's public example asks about the driver's full shift and the onboard IT connection.
+        self.assertEqual({s.persona_id for s in run.selections}, {'workshop', 'cleaning', 'driver', 'access', 'safety', 'it'})
         cleaning = next(s for s in run.selections if s.persona_id == 'cleaning')
         # Verify dependency selection independently of direct consumables matching.
         scenario = Scenario(id='hardware', name='Hardware', description='Unknown installation', impact_tags=['hardware'])
@@ -83,7 +84,7 @@ class EngineTests(unittest.TestCase):
         self.raw['dependencies'].append(dict(id='cycle', from_responsibility='cleaning',
                                             to_responsibility='maintenance', explanation='Test cycle'))
         run = analyze(Organization.model_validate(self.raw), self.scenario('fragrance_dispenser'))
-        self.assertEqual(len(run.findings), 4)
+        self.assertEqual(len(run.findings), 6)
 
     def test_paths_are_bounded_and_explained_for_converging_cyclic_graph(self):
         self.raw['dependencies'] += [

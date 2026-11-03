@@ -270,3 +270,15 @@ Artifacts: `local/design/passenger-20261103/browser-verified.log` and sibling sc
 Initial automation attempts hit selectbox opening, a non-unique hidden source locator and a native
 checkbox covered by its label; keyboard selection/scoped locators/visible-label interaction fixed
 those checks. These are internal workflow checks, not a user study or analytical validation.
+
+## Fragrance example registry correction — 3 November 2026
+
+The public brief uses the fragrance dispenser to contrast a short passenger trip with a driver's
+full shift; the official Q&A asks how it would be connected and what vehicle IT thinks. The fixture
+previously selected neither drivers nor onboard IT. The illustrative registry now maps `air_quality`
+to driving and a new `vehicle_electrical` tag to onboard IT; the fixture adds that tag with an explicit
+connection assumption. The fragrance case now selects six roles with six hypotheses; the other four
+scenarios keep their selections, while the shared driver consequence wording changed. Earlier tables
+and snapshots above are historical. Existing databases keep their stored registry; only new
+initializations use the updated fixture. This corrects coverage of a stated example, not validated accuracy.
+126 tests passed and all five scenarios exported: `local/registry-fix-20261103/`.
