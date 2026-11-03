@@ -282,3 +282,12 @@ scenarios keep their selections, while the shared driver consequence wording cha
 and snapshots above are historical. Existing databases keep their stored registry; only new
 initializations use the updated fixture. This corrects coverage of a stated example, not validated accuracy.
 126 tests passed and all five scenarios exported: `local/registry-fix-20261103/`.
+
+## Consultation guidance and local API — 3 November 2026
+
+137 tests passed with the UI extra. A core-only run with Streamlit made unimportable (simulating the CI
+`core` job) ran 137 tests with 15 UI skips and no errors; the actual remote CI result must be checked
+separately. All five scenarios exported with the `engagement` record: `local/api-20261103/fixtures/`.
+The real API process was exercised with curl (health, OpenAPI, create, foreign Host rejected, non-loopback
+bind refused): `local/api-20261103/smoke.log`. Guidance rendering was inspected at 1440, 1280 and 390px:
+`local/design/engagement-20261103/`. These are software checks, not analytical or user validation.

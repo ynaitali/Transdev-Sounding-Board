@@ -31,6 +31,10 @@ class InterfaceTests(unittest.TestCase):
         self.app.sidebar.radio[0].set_value(name).run()
         self.assertFalse(self.app.exception)
 
+    def test_registry_names_render_literally_in_markdown(self):
+        from transdev.presentation import markdown_literal
+        self.assertEqual(markdown_literal('Ops *lead* [x](y) #1'), r'Ops \*lead\* \[x\]\(y\) \#1')
+
     def test_idea_review_and_saved_export_workflow(self):
         widget(self.app.selectbox, 'Start with').set_value('fragrance_dispenser').run()
         widget(self.app.button, 'Map operational questions').click().run()

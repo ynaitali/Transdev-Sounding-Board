@@ -6,7 +6,6 @@ from transdev.cli import main
 from transdev.engagement import guidance
 from transdev.engine import analyze
 from transdev.models import Organization, Scenario
-from transdev.presentation import markdown_literal
 from transdev.reports import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,9 +60,6 @@ class EngagementTests(unittest.TestCase):
             exported = json.loads(next(Path(f'{temp}/out').glob('*.json')).read_text())
         self.assertEqual(exported['engagement']['version'], 'engagement-0.1.0')
         self.assertEqual(exported['analysis']['id'], run.id)
-
-    def test_registry_names_render_literally_in_markdown(self):
-        self.assertEqual(markdown_literal('Ops *lead* [x](y) #1'), r'Ops \*lead\* \[x\]\(y\) \#1')
 
 
 if __name__ == '__main__':
