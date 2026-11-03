@@ -1,5 +1,13 @@
 from .models import AnalysisRun, ReviewDecision
 from .evidence import EvidenceBundle
+from .engagement import guidance
+
+
+def record(run: AnalysisRun, reviews: list[ReviewDecision], evidence: EvidenceBundle) -> dict:
+    """Complete export; engagement guidance is derived and versioned separately from the snapshot."""
+    return dict(analysis=run.model_dump(), reviews=[r.model_dump() for r in reviews],
+                evidence=evidence.model_dump(), engagement=guidance(run).model_dump())
+
 
 def markdown(run: AnalysisRun, reviews: list[ReviewDecision] | None = None, evidence: EvidenceBundle | None = None) -> str:
     lines = [f"# {run.scenario.name}", "", run.scenario.description, "", f"Run: {run.id}",
@@ -15,6 +23,11 @@ def markdown(run: AnalysisRun, reviews: list[ReviewDecision] | None = None, evid
     lines += ["", "## Stakeholder selection", ""]
     for selection in run.selections:
         lines += [f"- {selection.persona_id}: {'; '.join(selection.reasons)}"]
+    engagement = guidance(run)
+    lines += ["", "## Who to involve and how", "", f"Guidance: {engagement.version}. {engagement.note}", ""]
+    for advice in engagement.advice:
+        lines += [f"- {advice.persona_name}: {advice.label}"] + [f"  - {reason}" for reason in advice.reasons]
+    lines += [f"- {gap}" for gap in engagement.owner_gaps]
     lines += ["", "## Potential consequences", ""]
     for f in run.findings:
         lines += [f"### {f.id} — {f.category} — HYPOTHESIS", "", f.consequence,

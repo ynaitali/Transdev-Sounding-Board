@@ -185,3 +185,14 @@ or semantic support. There is no model, automatic retrieval, imported instructio
 runtime URL fetch. `passenger_demo_ui.py` presents the bounded comparison and optional unknown inputs.
 A separate append-only `passenger_demo_reviews` table freezes the entire catalog, design and
 operational run; it is not an EvidenceStore human judgment or quality assessment. See PASSENGER_DEMO.md.
+
+## Consultation guidance (engagement-0.1.0)
+
+`engagement.py` derives whom to involve first and how from a saved run, without changing the
+snapshot, its identifier or the rules version. Roles owning a safety hypothesis are **Involve before
+any pilot**, including when reached through a handoff. Roles whose responsibility matches the reviewed
+scope directly are **Invite to help shape the idea**. Roles reached only through configured handoffs are
+**Confirm the handoff first**. Responsibilities without an owner are listed as gaps to resolve.
+The levels follow configured categories and selection routes; they do not predict attitude, support
+or approval, and they are not scores. Reports, complete JSON exports and the **Feedback by
+perspective** tab show the guidance with its version. Older snapshots receive the same derivation.

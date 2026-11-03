@@ -10,14 +10,15 @@ from pydantic import ValidationError
 from .engine import analyze
 from .models import Organization, Scenario, ReviewDecision
 from .registry import Registry, Revision, changes, coverage, edit_entity
-from .reports import markdown
+from .reports import markdown, record
+from .engagement import guidance
 from .store import Store
 from .evidence import EvidenceStore
 from .evidence_ui import library as evidence_library, finding_evidence
 from .guided_ui import guided_review
 from .passenger_demo_ui import main as passenger_demo
 from .assessment_ui import main as assessment_desk
-from .presentation import apply_style, brand, page_header, section_heading, field_guide, consultation_note, sidebar_context
+from .presentation import markdown_literal, apply_style, brand, page_header, section_heading, field_guide, consultation_note, sidebar_context
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -234,12 +235,21 @@ def show_run(store: Store, run):
     with evidence_tab:
         finding_evidence(store, run, display_error)
     with consultation_tab:
-        for number, selection in enumerate(run.selections, 1):
+        engagement = guidance(run)
+        if engagement.advice:
+            st.markdown('**Who to involve and how**')
+            for level in dict.fromkeys(advice.label for advice in engagement.advice):
+                names = ' · '.join(advice.persona_name for advice in engagement.advice if advice.label == level)
+                st.markdown(f'**{level}:** ' + markdown_literal(names))
+            st.caption(engagement.note)
+        selections = {selection.persona_id: selection for selection in run.selections}
+        for number, advice in enumerate(engagement.advice, 1):
+            selection = selections[advice.persona_id]
             persona = next(p for p in org.personas if p.id == selection.persona_id)
             with st.container():
                 questions = [question for finding in run.findings if finding.responsibility_id in persona.responsibility_ids
                              for question in finding.open_questions]
-                consultation_note(number, persona.name, label(org.departments, persona.department_id), [])
+                consultation_note(number, persona.name, label(org.departments, persona.department_id), [advice.label])
                 impacts = [f for f in run.findings if f.responsibility_id in persona.responsibility_ids]
                 st.markdown('**Potential impacts — hypotheses**')
                 for finding in impacts:
@@ -248,6 +258,9 @@ def show_run(store: Store, run):
                 for question in dict.fromkeys(questions):
                     st.text('• ' + question)
                 with st.expander(f'Why consult {persona.name}?'):
+                    st.markdown(f'**{advice.label}**')
+                    for reason in advice.reasons:
+                        st.text(reason)
                     if persona.remit:
                         st.write(persona.remit)
                     if persona.priorities:
@@ -308,7 +321,7 @@ def show_run(store: Store, run):
                 st.caption(f'Model revision: {generation.model_revision}')
     first, second = st.columns(2)
     first.download_button('Download readable report', markdown(run, reviews, evidence), file_name=f'{run.id[:12]}.md', mime='text/markdown')
-    second.download_button('Download complete record', json.dumps(dict(analysis=run.model_dump(), reviews=[r.model_dump() for r in reviews], evidence=evidence.model_dump()), indent=2),
+    second.download_button('Download complete record', json.dumps(record(run, reviews, evidence), indent=2),
                            file_name=f'{run.id[:12]}.json', mime='application/json')
 
 

@@ -5,7 +5,7 @@ from pathlib import Path
 from pydantic import ValidationError
 from .engine import analyze
 from .models import Organization, Scenario, ReviewDecision, InnovationIdea
-from .reports import markdown
+from .reports import markdown, record
 from .store import Store
 from .evidence import EvidenceStore
 from .registry import Registry
@@ -94,8 +94,7 @@ def main(argv=None):
         reviews = store.reviews(run.id)
         evidence = EvidenceStore(store).bundle(run.id)
         output = Path(args.out); output.mkdir(parents=True, exist_ok=True)
-        (output / f"{run.id}.json").write_text(json.dumps(
-            {"analysis": run.model_dump(), "reviews": [r.model_dump() for r in reviews], "evidence": evidence.model_dump()}, indent=2) + "\n")
+        (output / f"{run.id}.json").write_text(json.dumps(record(run, reviews, evidence), indent=2) + "\n")
         (output / f"{run.id}.md").write_text(markdown(run, reviews, evidence))
         print(f"{run.id}: {len(run.selections)} stakeholders, {len(run.findings)} hypotheses; reports in {output}")
         return 0

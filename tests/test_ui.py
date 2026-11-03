@@ -37,6 +37,9 @@ class InterfaceTests(unittest.TestCase):
         self.assertFalse(self.app.exception)
         self.assertEqual(self.app.metric[0].value, '6')
         self.assertTrue(any('HYPOTHESIS' in c.value for c in self.app.caption))
+        guidance = [m.value for m in self.app.markdown]
+        self.assertIn('**Involve before any pilot:** Drivers · Safety assurance', guidance)
+        self.assertTrue(any('does not predict attitude' in c.value for c in self.app.caption))
         widget(self.app.selectbox, 'Decision').set_value('dismiss')
         widget(self.app.text_input, 'Your name').set_value('Test reviewer')
         widget(self.app.text_area, 'Review note').set_value('Needs evidence before pilot')

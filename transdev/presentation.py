@@ -2,6 +2,7 @@
 from base64 import b64encode
 from functools import lru_cache
 from html import escape
+import re
 from pathlib import Path
 import streamlit as st
 
@@ -46,6 +47,11 @@ def field_guide():
         </ol>
         <div class="guide-footnote">A starting point for consultation.<br>Every consequence still needs validation.</div>
     </aside>''')
+
+
+def markdown_literal(text: str) -> str:
+    """Escape user-editable registry text so Markdown renders it literally."""
+    return re.sub(r'([\\`*_{}\[\]()#+\-.!|<>~$])', r'\\\1', text)
 
 
 def consultation_note(number: int, name: str, department: str, questions: list[str]):
