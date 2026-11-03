@@ -196,3 +196,16 @@ scope directly are **Invite to help shape the idea**. Roles reached only through
 The levels follow configured categories and selection routes; they do not predict attitude, support
 or approval, and they are not scores. Reports, complete JSON exports and the **Feedback by
 perspective** tab show the guidance with its version. Older snapshots receive the same derivation.
+
+## Local JSON API (local-api-0.1.0)
+
+`api.py` exposes the existing engine and store over HTTP with the standard library only: health and
+versions, the current registry revision, saved analyses and creation of a new analysis from a validated
+scenario. Responses reuse `reports.record`, so API, UI download and CLI export share one record shape.
+`/openapi.json` derives the scenario schema from the enforced Pydantic model. The server refuses
+non-loopback binding, checks the Host header against DNS rebinding, requires JSON, limits bodies to
+64 KB and rejects unknown fields and references. An empty registry is seeded once at startup; an edited
+registry is never reseeded. Request content is data only: no URL fetch, tool call or model call follows
+from it. There is no authentication, so this is a local integration point that demonstrates the
+interface shape, not a deployed or shared service. A future AWS deployment would add authentication,
+transport security and agreed hosting around the same domain functions.

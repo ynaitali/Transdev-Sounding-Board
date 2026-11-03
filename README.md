@@ -103,13 +103,27 @@ Accept/dismiss expresses reviewer judgment and never changes a hypothesis into a
 Use `transdev --db PATH analyze SCENARIO --organization PATH --out DIRECTORY` for alternate local files.
 Scenario creation refuses to overwrite an existing file. Keep private inputs and outputs under ignored `local/`.
 
+## Local JSON API
+
+```bash
+.venv/bin/python -m transdev.api --db local/analyses.sqlite3   # http://127.0.0.1:8518
+curl -s -X POST -H 'Content-Type: application/json' \
+  --data @data/scenarios/fragrance_dispenser.json http://127.0.0.1:8518/v1/analyses
+```
+
+Endpoints: `GET /v1/health`, `GET /v1/organization`, `GET|POST /v1/analyses`, `GET /v1/analyses/{run_id}`
+and `GET /openapi.json`. New analyses use the current edited registry and return the same complete record
+as exports, including versioned guidance on whom to involve. Standard library only; loopback binding and
+Host checks are enforced, unknown fields are rejected and request bodies are limited to 64 KB. It has no
+authentication and must not be exposed beyond the local machine; it is not an AWS/Bedrock deployment.
+
 ## Limits
 
 Selection depends on explicit input tags/assets/processes and the supplied organization; free text is not semantically interpreted.
 Consequences are reusable responsibility prompts, not AI-generated predictions. All are hypotheses with no supporting evidence yet.
 Selecting no matching roles or reporting no tag gaps does not establish complete coverage.
-There is no authentication, evidence retrieval, claim verification, Bedrock adapter or production deployment. Local-model scope and reasoning are experimental, not validated predictions.
-Local SQLite and exports rely on workstation filesystem permissions; do not expose this CLI as a service.
+There is no authentication, automated claim verification, Bedrock adapter or production deployment; the API is local only. Local-model scope and reasoning are experimental, not validated predictions.
+Local SQLite and exports rely on workstation filesystem permissions; do not expose the CLI or local API as a network service.
 
 See [architecture](docs/ARCHITECTURE.md), [validation](docs/VALIDATION.md),
 [reuse decisions](docs/REUSE.md), [research](docs/RESEARCH.md) and [roadmap](docs/ROADMAP.md).

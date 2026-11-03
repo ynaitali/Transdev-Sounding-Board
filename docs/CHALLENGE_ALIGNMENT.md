@@ -33,7 +33,7 @@ the broader challenge, or establish persona-level historical ground truth.
 | Grounding in source data | Versioned local passages and explicit claim-specific judgments | Retrieval is not proof; documents do not feed model generation or automatically ground persona feedback |
 | Independent administration | Role/responsibility/handoff editing, revisions and stale-write protection | Administration is still technical; no usability study has established ease of independent use |
 | Safe operation | Localhost and no source-document transmission by this workflow | No production authentication/shared access or application encryption layer; not ready for confidential shared operation |
-| Integration and platform fit | Separate domain/provider/storage boundaries and JSON exports | No API server or Bedrock adapter; future compatibility work, not deployed integration |
+| Integration and platform fit | Separate domain/provider/storage boundaries, JSON exports and a loopback-only JSON API with OpenAPI description | No authentication, shared deployment or Bedrock adapter; AWS compatibility remains future scoped work |
 | Experience and assessment | Tested internally; preserved development comparisons | No established customer references or independent operational accuracy; company/experience facts require owner input |
 
 Do not claim that a more polished consultation list is equivalent to tested persona feedback.
