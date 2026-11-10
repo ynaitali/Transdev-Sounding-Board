@@ -1,4 +1,6 @@
-# Transdev Digital Sounding Board
+# Proefballon
+
+A digital sounding board for new ideas, built for the Transdev challenge "Digitaal klankbord voor nieuwe ideeën".
 
 An offline first CLI for exploring operational consequences of innovations. Built by Youssef Naitali.
 **Current:** reviewable scope, optional local-model hypotheses, versioned organizational knowledge a human quality-assessment desk and versioned local evidence review.

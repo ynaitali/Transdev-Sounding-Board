@@ -32,7 +32,7 @@ def openapi() -> dict:
     record_response = {'content': {'application/json': {'schema': {'$ref': '#/components/schemas/AnalysisRecord'}}}}
     return {
         'openapi': '3.1.0',
-        'info': {'title': 'Transdev Digital Sounding Board — local API', 'version': API_VERSION,
+        'info': {'title': 'Proefballon — local API', 'version': API_VERSION,
                  'description': 'Loopback-only prototype interface. All findings are hypotheses; guidance does not predict '
                                 'attitude or approval. No authentication: do not expose beyond the local machine.'},
         'paths': {
@@ -61,7 +61,7 @@ def openapi() -> dict:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = 'TransdevSoundingBoard'
+    server_version = 'Proefballon'
     sys_version = ''
     store: Store
     allowed_hosts: set[str]

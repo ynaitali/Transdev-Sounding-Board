@@ -21,7 +21,7 @@ def apply_style():
 def brand():
     logo = b64encode((ASSETS / 'transdev-logo.svg').read_bytes()).decode('ascii')
     st.html(f'<div class="brand"><img src="data:image/svg+xml;base64,{logo}" alt="Transdev" width="164">'
-            '<div class="brand-rule"></div><p class="brand-product">Sounding board</p>'
+            '<div class="brand-rule"></div><p class="brand-product">Proefballon</p>'
             '<p class="brand-description">Innovation, in context.</p></div>')
 
 

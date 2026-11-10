@@ -427,7 +427,7 @@ def change_history(registry: Registry, store: Store):
 
 
 def main():
-    st.set_page_config(page_title='Transdev · Sounding board', page_icon=str(ROOT / 'transdev/assets/transdev-logo.svg'), layout='wide')
+    st.set_page_config(page_title='Transdev · Proefballon', page_icon=str(ROOT / 'transdev/assets/transdev-logo.svg'), layout='wide')
     apply_style()
     try:
         store = Store(os.environ.get('TRANSDEV_DB', 'local/analyses.sqlite3'))
